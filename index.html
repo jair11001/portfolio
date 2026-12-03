@@ -327,6 +327,8 @@ body.menu-open .nav{color:var(--on);background:transparent;backdrop-filter:none}
 .xrow.team .gl{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 clamp(24px,3.4vw,52px);max-width:none}
 .xrow.team .gl>span{display:inline-flex;align-items:baseline;gap:14px}
 .xrow.team .gl i{font:500 .72rem/1 var(--sans);font-style:normal;letter-spacing:.2em;color:var(--zhu)}
+.xrow.team .gl a.more{color:var(--zhu);background:linear-gradient(var(--zhu),var(--zhu)) 0 100%/100% 1px no-repeat;padding-bottom:2px;transition:opacity .3s}
+.xrow.team .gl a.more:hover{opacity:.7}
 .ep{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(14px,1.8vw,22px);padding:clamp(20px,2.4vw,30px) 0;border-top:1px solid var(--line-2)}
 .ep:last-child{border-bottom:1px solid var(--line-2)}
 .ep p{margin:0;line-height:1.95;color:var(--ink-2)}
@@ -653,6 +655,19 @@ body.menu-open .tc{display:none}
   .contact-foot{flex-direction:column}
   #lb{grid-template-columns:44px minmax(0,1fr) 44px}
 }
+/* ---------- 移动端优化：证件照显影 + 漏光 ---------- */
+@media(max-width:1080px){
+  /* 首屏渐显缩短延迟与时长，避免滑动时停在半透明状态 */
+  .hero .fade{transition-duration:.7s,.9s;transition-delay:calc(var(--d,.5s)*.35)}
+  /* 证件照：去掉模糊/缩放的长时程动画（触屏滑动时滤镜动画易被冻结），只做快速淡入 */
+  .hp .media img{--blur:0px;--exp:1;--des:1;transform:none;transition:opacity .45s ease 0s}
+  .hp .media.has-image::after{transition-duration:.45s;transition-delay:0s}
+}
+@media(max-width:700px){
+  /* 漏光只留在首屏高度内，不再随整段 hero 拉成一长条 */
+  .leak{bottom:auto;height:min(100%,92vh)}
+  .leak i:nth-child(1){width:46vw;right:-8vw}
+}
 /* ---------- 22 减弱动效：一处统一处理 ---------- */
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -730,9 +745,9 @@ body.menu-open .tc{display:none}
     <div class="xrow guest"><div class="lab">在场嘉宾</div><p class="gl">谢飞 / 杨超 / 张锡贵 / 高朋 / 拉华加 / 马海泉 / 许磊 / 刘广宇 / 蒋能杰 / 李珈西</p></div>
     <div class="xrow"><div class="lab">学术支持</div><p class="gl">王晓璐 / 张丹 / 颜汇成 / 张鹤炀 / 王飞翔 / 王棵锁 / 温家萁 / 韩冰 / 武晓旭</p></div>
     <div class="xrow coop"><div class="lab">内容合作</div><p class="gl">陌陌影业 / 一部电影 / Cathay Play华语艺术电影 / 长安城真实影像计划 / 海南新浪潮青年作者影像展 / 新影联影业</p></div>
-    <div class="xrow team"><div class="lab">策划团队</div><p class="gl"><span>赵一臻 / 刘妍彧 / 李谢雨鑫</span><span><i>执行团队</i>刘芯蕊 / 孟煊蕾 / 马子烜 / 董政彤 等</span></p></div>
+    <div class="xrow team"><div class="lab">创始人、策展人</div><p class="gl"><span>白杰</span><span><a class="more" href="https://jszc2023.pages.dev/" target="_blank" rel="noopener">晋师在场独立网站↗</a></span></p></div>
   </div>
-  <div class="k2">Programme&nbsp;— 九场活动</div>
+  <div class="k2">Programme&nbsp;— 六期内容</div>
   <div id="eps">
     <article class="ep"><div class="ept"><div class="nn"><i>I</i><span>2023.10</span></div><h3>从山西出发</h3><div class="gst"><div class="g"><b>许磊</b><span class="gr">导演&nbsp;· 编剧</span><ul class="aws"><li>获第 42 届蒙特利尔国际电影节最佳导演处女作奖</li><li>获第 7 届平遥国际电影展桐叶荣誉</li></ul></div><div class="g"><b>李珈西</b><span class="gr">导演&nbsp;· 编剧&nbsp;· 演员</span><ul class="aws"><li>获第 10 届澳门国际电影节最佳新锐导演奖</li><li>《铁达妮的号》获第十一届中加国际电影节评审团大奖</li></ul></div></div><div class="epr"><p>在第七届平遥国际电影展“从山西出发”单元看到《问山》，萌生学术策展想法，与许磊导演当场沟通，用时一周组建团队、报批、落实场地、宣传策划，成功举办；并加场放映导演处女作《天上的孩子》，《问山》主演李珈西惊喜到场，展开交流。</p></div></div><div class="eph" data-group="jinshi-ep-1"></div></article>
     <article class="ep"><div class="ept"><div class="nn"><i>II</i><span>2023.11</span></div><h3>聚焦·藏地新浪潮</h3><div class="gst"><div class="g"><b>拉华加</b><span class="gr">导演</span><ul class="aws"><li>《回西藏》（与陈国星联合执导）获第 36 届中国电影金鸡奖最佳中小成本故事片奖</li><li>《旺扎的雨靴》获 FIRST 青年电影展最佳导演提名</li></ul></div><div class="g"><b>马海泉</b><span class="gr">制片人&nbsp;· 编剧</span><ul class="aws"><li>《千里送鹤》获第 36 届中国电影金鸡奖最佳儿童片提名</li><li>《千里送鹤》入围第 16 届 FIRST 青年电影展主竞赛单元</li></ul></div></div><div class="epr"><p>与新影联影业合作，邀请藏地导演拉华加与制片人马海泉，聚焦藏地新浪潮。</p></div></div><div class="eph" data-group="jinshi-ep-2"></div></article>
@@ -939,7 +954,7 @@ $$('.media[data-slot]').forEach(function(m){
     window.__img.ok++;
     var r=(img.naturalWidth/img.naturalHeight).toFixed(4);m.style.setProperty('--ar',r);if(item)item.style.setProperty('--ar',r);
     m.classList.add('has-image');justifyAll();
-    if(RM||!io)m.classList.add('inview');else io.observe(m);
+    if(RM||!io||(m.dataset.slot==='profile'&&matchMedia('(max-width:1080px)').matches))m.classList.add('inview');else io.observe(m);
   };
   img.onerror=function(){m._n=(m._n||0)+1;if(m._n<m._c.length){img.src=m._c[m._n];return}
     console.warn('图片加载失败：',m.dataset.slot,it.src);window.__img.fail.push(it.src);m.classList.remove('has-src');img.remove();refresh();justifyAll()};
