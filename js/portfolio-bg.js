@@ -1,7 +1,7 @@
 /* 全站背景：暗房光场与多级 Bloom。 */
 
     (function () {
-      const MAX_DPR = 2.0;
+      const MAX_DPR = 1.0;
       const canvas = document.getElementById('portfolio-bg');
       const gl = canvas.getContext('webgl2', {
         alpha: false,
@@ -12,11 +12,10 @@
       });
       if (!gl) return;
 
-      const extFloat = gl.getExtension('EXT_color_buffer_float');
-      const extLinear = gl.getExtension('OES_texture_float_linear');
-      const internalFmt = extFloat ? gl.RGBA16F : gl.RGBA8;
-      const texType = extFloat ? gl.HALF_FLOAT : gl.UNSIGNED_BYTE;
-      const texFilter = (extFloat && !extLinear) ? gl.NEAREST : gl.LINEAR;
+      // LDR 渲染：不申请浮点 HDR 缓冲，统一使用 8-bit 颜色目标。
+      const internalFmt = gl.RGBA8;
+      const texType = gl.UNSIGNED_BYTE;
+      const texFilter = gl.LINEAR;
       const maxTexSize = gl.getParameter(gl.MAX_TEXTURE_SIZE) || 4096;
 
       const vs = `#version 300 es
@@ -198,7 +197,7 @@
         }
       `;
 
-      // HDR 合成管线：拉高 HDR 增益与散射层次，保留高光色度质感与高 DPR 颗粒比例
+      // LDR 合成管线：在 8-bit 颜色目标中完成色调映射与柔和散射
       const compFS = `#version 300 es
         precision highp float;
         in vec2 vUv;
