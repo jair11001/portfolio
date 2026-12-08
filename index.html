@@ -90,11 +90,11 @@ window.SITE_IMAGES = {
    ===================================================================== */
 /* ---------- 01 基础 ---------- */
 :root{
-  /* 全站 HDR 文字系统：暖调象牙白为主，雾灰为辅助，香槟金仅用于强调；实体纸卡保留局部独立色彩 */
-  --paper:#EBE6DB;--paper-2:#E1DBCD;--ink:#FFFDF8;--ink-2:#E8EBEF;--mute:#CBD1D8;
-  --line:rgba(255,253,248,.28);--line-2:rgba(255,253,248,.44);
-  --zhu:#F0D09A;--zhu-lt:#FFE4B8;
-  --screen:#0A0A0B;--screen-2:#0C0C0D;--on:#FFFDF8;--on-mute:#D3D9DF;--on-line:rgba(255,253,248,.22);
+  /* 全站 HDR 文字系统：赛博钴蓝；以蓝紫冷光建立识别度，淡紫作为少量次级强调；实体纸卡保留独立色彩 */
+  --paper:#EBE6DB;--paper-2:#E1DBCD;--ink:#B8CAFF;--ink-2:#AFC0E9;--mute:#899CCF;
+  --line:rgba(184,202,255,.28);--line-2:rgba(184,202,255,.44);
+  --zhu:#829EFF;--zhu-lt:#D4B5F2;
+  --screen:#0A0A0B;--screen-2:#0C0C0D;--on:#B8CAFF;--on-mute:#AFC0E9;--on-line:rgba(184,202,255,.22);
   --cn:"Noto Serif SC","Songti SC","STSong","Source Han Serif SC","SimSun",serif;
   --en:"Instrument Serif","Cormorant Garamond",Georgia,serif;
   --sans:"Inter",-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;
@@ -120,9 +120,7 @@ a{color:inherit;text-decoration:none}
 /* 换行：正文 pretty（末行不留孤字）；标题、标签、条目、说明等短文本 balance。
    标题不再用 keep-all：它让中文整串不可断，窄屏只能在任意字处硬断，反而造成孤字；
    改为只在语义词组（.nw）之间换行，词组本身不拆。 */
-/* HDR 字幕可读性：仅增强文字边缘对比，不覆盖、不压暗 HDR 画面；纸面奖项卡保留独立墨色 */
-.s :is(h1,h2,h3,h4,p,li,dt,dd,figcaption,span,b,strong,a,small,em),.mast :is(h1,h2,h3,h4,p,li,span,b,strong,a,small,em),.nav :is(a,button,span),.contact :is(h1,h2,h3,h4,p,li,span,b,strong,a,small,em){text-shadow:0 1px 2px rgba(0,0,0,.88),0 2px 10px rgba(0,0,0,.42)}
-.aw .ft :is(h1,h2,h3,h4,p,li,dt,dd,figcaption,span,b,strong,a,small,em){text-shadow:none}
+/* HDR 文字保持纯色呈现：不使用全站描边或统一投影；各材质卡片保留自己的文字处理 */
 body{text-wrap:pretty}
 dt,dd,figcaption b,figcaption span,.cap,.lab,.k2,.pgh,.ro,.wk,.gr,.gt,.aws li,.creds span,.st span,.ast span,.sop h4,.crit-src{text-wrap:balance}
 h1,h2,h3,h4{text-wrap:balance;word-break:normal;overflow-wrap:break-word;font-weight:700}
@@ -140,7 +138,7 @@ main{position:relative;z-index:1}
 .lab{font:500 .78rem/1.7 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--mute)}
 .red{color:var(--zhu)}.dk .red{color:var(--zhu-lt)}
 .txt{font-size:1rem;line-height:2;color:var(--ink-2);margin:0 0 1.15em;max-width:var(--measure)}
-.dk .txt{color:#E8EBEF}
+.dk .txt{color:var(--ink-2)}
 .mt{color:var(--mute)}.dk .mt{color:var(--on-mute)}
 .lnk{color:var(--zhu);font-weight:600;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;padding-bottom:2px;transition:background-size .5s var(--ease)}
 .lnk:hover{background-size:0 1px;background-position:100% 100%}
@@ -188,8 +186,8 @@ body.menu-open .nav{color:var(--on);background:transparent;backdrop-filter:none}
 .s.tail{padding-bottom:clamp(40px,5vw,72px)}
 .s.dk,.contact{color:var(--on)}
 
-.dk .lab,.contact .lab{color:#D0D6DD}
-.dk h2,.dk h3,.contact h2{text-shadow:0 1px 2px rgba(0,0,0,.92),0 2px 16px rgba(0,0,0,.56)}
+.dk .lab,.contact .lab{color:var(--mute)}
+
 /* 相邻同色版块之间的一道细分隔线 */
 .s.dk+.s.dk::before,.s:not(.b2):not(.dk)+.s:not(.b2):not(.dk)::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(1240px,calc(100% - 2*var(--gut)));height:1px;background:currentColor;opacity:.14}
 .hd{margin:0 0 var(--hd-gap)}
@@ -386,7 +384,7 @@ body.menu-open .nav{color:var(--on);background:transparent;backdrop-filter:none}
 .sp-syn:not(:has(.has-src)){grid-template-columns:minmax(110px,200px) minmax(0,1fr)}
 .sp-syn>.lab{color:var(--zhu-lt);padding-top:.5em}
 .sp-syn+.orow.eq{margin-top:clamp(40px,5vw,72px)}
-.syn{margin:0;max-width:34em;font-size:1.04rem;line-height:2.15;letter-spacing:.03em;color:#E8EBEF;text-wrap:pretty}
+.syn{margin:0;max-width:34em;font-size:1.04rem;line-height:2.15;letter-spacing:.03em;color:var(--ink-2);text-wrap:pretty}
 .syn-fig .media{--mh:min(56vh,440px)}
 .syn-fig figcaption{margin-top:12px}
 .syn-fig figcaption span{font:500 .72rem var(--sans);letter-spacing:.22em;color:#8E959C}
