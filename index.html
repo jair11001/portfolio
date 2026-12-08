@@ -26,11 +26,11 @@
    ===================================================================== */
 /* ---------- 01 基础 ---------- */
 :root{
-  /* 全站 HDR 文字系统：琥珀珊瑚；暖象牙白负责标题，暖银白负责正文，香槟灰负责辅助信息，珊瑚铜橙只用于交互强调；实体纸卡保留独立色彩 */
-  --paper:#EBE6DB;--paper-2:#E1DBCD;--ink:#FFF5E9;--ink-2:#E9D9CB;--mute:#D6B99F;
-  --line:rgba(233,217,203,.28);--line-2:rgba(233,217,203,.44);
-  --zhu:#FFAA73;--zhu-lt:#FFC49B;
-  --screen:#0A0A0B;--screen-2:#0C0C0D;--on:#FFF5E9;--on-mute:#E9D9CB;--on-line:rgba(233,217,203,.22);
+  /* D1 曜石黑 × 熔岩朱红：全站固定高反差色系；冷瓷白承担正文与标题，曜石黑承担深色界面，熔岩朱红承担强调与交互；纸面奖项卡保留独立印刷色 */
+  --paper:#EBE6DB;--paper-2:#E1DBCD;--ink:#FFFFFF;--ink-2:#E7EAF0;--mute:#AAB4C2;
+  --line:rgba(231,234,240,.28);--line-2:rgba(231,234,240,.46);
+  --zhu:#FF5147;--zhu-lt:#FF7B70;
+  --screen:#08090D;--screen-2:#0D0F14;--on:#FFFFFF;--on-mute:#D6DCE6;--on-line:rgba(231,234,240,.24);
   --cn:"Noto Serif SC","Songti SC","STSong","Source Han Serif SC","SimSun",serif;
   --en:"Instrument Serif","Cormorant Garamond",Georgia,serif;
   --sans:"Inter",-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;
@@ -486,8 +486,8 @@ body.menu-open .tc{display:none}
 #open .h{position:absolute;left:0;right:0;height:50.3%;background:linear-gradient(180deg,#090a0e,#050609);transition:transform .68s var(--ease-io)}
 #open .a{top:0}#open .b{bottom:0}
 #open .t{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:clamp(18px,2.6vw,30px);font:600 clamp(48px,7.4vw,96px)/1 var(--sans);opacity:0;transition:opacity .55s ease}
-#open .t::after{content:"";width:0;height:1px;background:linear-gradient(90deg,transparent,#F4D49A,transparent);transition:width .55s var(--ease-io) .08s}
-#open .tx{text-transform:uppercase;display:flex;justify-content:center;color:#E7C88E;text-shadow:0 0 12px rgba(244,205,135,.22),0 0 42px rgba(218,160,82,.18);will-change:opacity}
+#open .t::after{content:"";width:0;height:1px;background:linear-gradient(90deg,transparent,#FF7B70,transparent);transition:width .55s var(--ease-io) .08s}
+#open .tx{text-transform:uppercase;display:flex;justify-content:center;color:#FF7B70;text-shadow:0 0 12px rgba(255,81,71,.24),0 0 42px rgba(255,81,71,.16);will-change:opacity}
 #open .tx i{display:block;flex:none;width:.86em;text-align:center;font-style:normal}#open .tx i.sp{width:.5em}
 #open .opening-glow{position:absolute;inset:-20%;background:radial-gradient(ellipse 28% 16% at 50% 48%,rgba(255,228,174,.22),rgba(203,151,82,.08) 38%,transparent 72%);filter:blur(22px);opacity:0;transform:scale(.78);transition:opacity .9s ease,transform 1.2s cubic-bezier(.16,.84,.24,1)}
 #open .h{z-index:2;background:linear-gradient(180deg,rgba(9,10,14,.16),rgba(5,6,9,.22))}
@@ -590,12 +590,12 @@ body.menu-open .tc{display:none}
 
 /* 联系入口：香槟金字光，保持无底板的文字链接。 */
 .contact-projects{display:grid;gap:9px;margin:clamp(18px,2vw,26px) 0}
-.contact-project-link,.contact-product-link{color:#E6C58C;text-decoration:none;text-shadow:0 0 9px rgba(230,197,140,.34),0 0 24px rgba(207,157,84,.2);transition:color .3s ease,text-shadow .3s ease}
+.contact-project-link,.contact-product-link{color:#FF7B70;text-decoration:none;text-shadow:0 0 9px rgba(255,81,71,.28),0 0 24px rgba(255,81,71,.18);transition:color .3s ease,text-shadow .3s ease}
 .contact-project-link{display:inline-flex;align-items:center;gap:.55em;width:max-content;max-width:100%;font:600 clamp(16px,1.25vw,19px)/1.7 var(--cn);letter-spacing:.04em}
 .contact-project-link span{font:400 .85em var(--sans);opacity:.78}
 .contact-platform{margin:0;color:var(--on-mute);font-size:.94rem;line-height:1.9}
 .contact-product-link{font-weight:700;white-space:nowrap}
-.contact-project-link:hover,.contact-product-link:hover{color:#FFF0C9;text-shadow:0 0 12px rgba(255,226,170,.7),0 0 34px rgba(224,174,102,.38)}
+.contact-project-link:hover,.contact-product-link:hover{color:#FFFFFF;text-shadow:0 0 12px rgba(255,123,112,.58),0 0 34px rgba(255,81,71,.32)}
 @media(max-width:640px){.contact-project-link{font-size:16px}.contact-platform{font-size:.88rem}#architecture-gl-canvas{opacity:.72}}
 @media(prefers-reduced-motion:reduce){#open .h,#open .t,#open .opening-glow{transition:none}}
 
