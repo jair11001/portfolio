@@ -1,5 +1,5 @@
 (() => {
-      const MAX_DPR = 2.0;
+      const MAX_DPR = 1.0;
       const HDR_GAIN = 1.56;
       const section = document.getElementById('screenplay');
       if (!section) return;
@@ -23,7 +23,7 @@
 
       let width = 0;
       let height = 0;
-      let dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
+      let dpr = 1;
 
       const pointer = {
         x: 0.5,
@@ -436,7 +436,7 @@
       }
 
       function resize() {
-        dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
+        dpr = 1;
         width = Math.max(1, section.clientWidth);
         height = Math.max(1, section.clientHeight);
         snowCanvas.width = Math.max(1, Math.round(width * dpr));
