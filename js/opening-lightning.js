@@ -31,10 +31,10 @@ window.LIGHTNING_MODE = 'strike';
       let W = 0, H = 0, dpr = 1;
       let AT = 0, T0 = 0, raf = 0, over = false;
       let EV = [], TS = 0;
-      const LEAD = 115, RUN = 155, GO_MS = 1280;
+      const LEAD = 115, RUN = 155, GO_MS = 1000;
       const EXIT_FADE_MS = 500; // 最后渐灭质感收尾约 0.5 秒 (500ms)
       let hideTimer = null;
-      let revealTimer = null;
+
 
       // 最多支持 112 条放电线段（主通道 + 竞争先导死胡同分支）传入 GPU 计算连续锥度 SDF
       const MAX_SEGS = 112;
@@ -785,6 +785,8 @@ window.LIGHTNING_MODE = 'strike';
         AT = now - T0;
         while (EV.length && EV[0][0] <= AT) EV.shift()[1]();
         renderFrame();
+        // 揭幕时刻由真实渲染时间驱动：必须先完成闪电首轮放电与回击，再启动双幕。
+        if (!over && AT >= GO_MS) reveal();
         if (over) { raf = 0; VisualRuntime.stop('opening-lightning'); }
       }
 
@@ -794,9 +796,7 @@ window.LIGHTNING_MODE = 'strike';
         if (raf) VisualRuntime.stop('opening-lightning');
         raf = 0;
         clearTimeout(hideTimer);
-        clearTimeout(revealTimer);
         hideTimer = null;
-        revealTimer = null;
         document.documentElement.classList.remove('opening');
       }
 
@@ -804,8 +804,8 @@ window.LIGHTNING_MODE = 'strike';
         if (openEl.classList.contains('go')) return;
         openEl.classList.add('go');
         clearTimeout(hideTimer);
-        // 双幕退场完成后结束唯一一条渲染循环，随后不再重启闪电。
-        hideTimer = setTimeout(finishOpening, 1200);
+        // 双幕动画结束事件负责正常收尾；定时器仅作为浏览器动画事件丢失时的兜底。
+        hideTimer = setTimeout(finishOpening, 1400);
       }
 
       function play() {
@@ -828,10 +828,10 @@ window.LIGHTNING_MODE = 'strike';
         EV = [
           [60, () => openEl.classList.add('show')]
         ];
+        // 每次开场均从纯闪电阶段开始；幕布保持隐藏，待真实渲染时钟抵达 GO_MS 才揭幕。
+        openEl.classList.remove('go');
         raf = 1;
         VisualRuntime.start('opening-lightning', tick);
-        // 独立于 WebGL 帧循环触发幕布，避免渲染帧调度异常时跳过开合。
-        revealTimer = setTimeout(reveal, GO_MS);
       }
 
       replayBtn.addEventListener('click', play);
