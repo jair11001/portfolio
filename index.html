@@ -544,9 +544,6 @@ body.menu-open .tc{display:none}
 #open{display:none;position:fixed;inset:0;z-index:300;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse 75% 55% at 50% 48%,rgba(104,72,39,.24),transparent 70%),#050609}
 #open{isolation:isolate}
 #gl-stage{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
-#open .h{z-index:2;background:linear-gradient(180deg,rgba(9,10,14,.16),rgba(5,6,9,.22))}
-#open .t{z-index:3}
-#open .opening-glow{z-index:4}
 .opening #open{display:block}
 #open .h{position:absolute;left:0;right:0;height:50.3%;background:linear-gradient(180deg,#090a0e,#050609);transition:transform .68s var(--ease-io)}
 #open .a{top:0}#open .b{bottom:0}
@@ -555,6 +552,9 @@ body.menu-open .tc{display:none}
 #open .tx{text-transform:uppercase;display:flex;justify-content:center;color:#E7C88E;text-shadow:0 0 12px rgba(244,205,135,.22),0 0 42px rgba(218,160,82,.18);will-change:opacity}
 #open .tx i{display:block;flex:none;width:.86em;text-align:center;font-style:normal}#open .tx i.sp{width:.5em}
 #open .opening-glow{position:absolute;inset:-20%;background:radial-gradient(ellipse 28% 16% at 50% 48%,rgba(255,228,174,.22),rgba(203,151,82,.08) 38%,transparent 72%);filter:blur(22px);opacity:0;transform:scale(.78);transition:opacity .9s ease,transform 1.2s cubic-bezier(.16,.84,.24,1)}
+#open .h{z-index:2;background:linear-gradient(180deg,rgba(9,10,14,.16),rgba(5,6,9,.22))}
+#open .t{z-index:3}
+#open .opening-glow{z-index:4}
 #open.show .t{opacity:1}#open.show .t::after{width:min(260px,44vw)}#open.show .opening-glow{opacity:1;transform:scale(1.12)}
 #open.go .a{transform:translateY(-101%)}#open.go .b{transform:translateY(101%)}#open.go .t{opacity:0;transition-duration:.28s}#open.go .opening-glow{opacity:0;transition-duration:.45s}
 /* ---------- 21 响应式（统一放在最后，保证覆盖顺序正确） ---------- */
