@@ -280,12 +280,38 @@
       const pBlur = program(vs, blurFS);
       const pComp = program(vs, compFS);
 
+      // Resolve GPU locations once; repeated lookups inside the frame loop add avoidable CPU overhead.
+      const uMain = {
+        uRes: gl.getUniformLocation(pMain, 'uRes'),
+        uDpr: gl.getUniformLocation(pMain, 'uDpr'),
+        uTime: gl.getUniformLocation(pMain, 'uTime')
+      };
+      const uBlur = {
+        uTex: gl.getUniformLocation(pBlur, 'uTex'),
+        uTexel: gl.getUniformLocation(pBlur, 'uTexel'),
+        uRadius: gl.getUniformLocation(pBlur, 'uRadius'),
+        uThresh: gl.getUniformLocation(pBlur, 'uThresh')
+      };
+      const uComp = {
+        uScene: gl.getUniformLocation(pComp, 'uScene'),
+        uBloom1: gl.getUniformLocation(pComp, 'uBloom1'),
+        uBloom2: gl.getUniformLocation(pComp, 'uBloom2'),
+        uBloom3: gl.getUniformLocation(pComp, 'uBloom3'),
+        uDpr: gl.getUniformLocation(pComp, 'uDpr'),
+        uTime: gl.getUniformLocation(pComp, 'uTime')
+      };
+
       const vbo = gl.createBuffer();
       gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
       gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
 
+      const quadAttribs = new Map();
       function bindQuad(pr) {
-        const loc = gl.getAttribLocation(pr, 'aPos');
+        let loc = quadAttribs.get(pr);
+        if (loc === undefined) {
+          loc = gl.getAttribLocation(pr, 'aPos');
+          quadAttribs.set(pr, loc);
+        }
         gl.enableVertexAttribArray(loc);
         gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
       }
@@ -361,9 +387,9 @@
         gl.viewport(0, 0, canvas.width, canvas.height);
         gl.useProgram(pMain);
         bindQuad(pMain);
-        gl.uniform2f(gl.getUniformLocation(pMain, 'uRes'), canvas.width, canvas.height);
-        gl.uniform1f(gl.getUniformLocation(pMain, 'uDpr'), currentDpr);
-        gl.uniform1f(gl.getUniformLocation(pMain, 'uTime'), t);
+        gl.uniform2f(uMain.uRes, canvas.width, canvas.height);
+        gl.uniform1f(uMain.uDpr, currentDpr);
+        gl.uniform1f(uMain.uTime, t);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 
         gl.useProgram(pBlur);
@@ -372,28 +398,28 @@
         gl.viewport(0, 0, b1Size[0], b1Size[1]);
         gl.activeTexture(gl.TEXTURE0);
         gl.bindTexture(gl.TEXTURE_2D, sceneTex);
-        gl.uniform1i(gl.getUniformLocation(pBlur, 'uTex'), 0);
-        gl.uniform2f(gl.getUniformLocation(pBlur, 'uTexel'), 1.0 / canvas.width, 1.0 / canvas.height);
-        gl.uniform1f(gl.getUniformLocation(pBlur, 'uRadius'), 1.6);
-        gl.uniform1f(gl.getUniformLocation(pBlur, 'uThresh'), 0.42);
+        gl.uniform1i(uBlur.uTex, 0);
+        gl.uniform2f(uBlur.uTexel, 1.0 / canvas.width, 1.0 / canvas.height);
+        gl.uniform1f(uBlur.uRadius, 1.6);
+        gl.uniform1f(uBlur.uThresh, 0.42);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 
         gl.bindFramebuffer(gl.FRAMEBUFFER, b2FBO);
         gl.viewport(0, 0, b2Size[0], b2Size[1]);
         gl.bindTexture(gl.TEXTURE_2D, b1Tex);
-        gl.uniform1i(gl.getUniformLocation(pBlur, 'uTex'), 0);
-        gl.uniform2f(gl.getUniformLocation(pBlur, 'uTexel'), 1.0 / b1Size[0], 1.0 / b1Size[1]);
-        gl.uniform1f(gl.getUniformLocation(pBlur, 'uRadius'), 2.2);
-        gl.uniform1f(gl.getUniformLocation(pBlur, 'uThresh'), 0.0);
+        gl.uniform1i(uBlur.uTex, 0);
+        gl.uniform2f(uBlur.uTexel, 1.0 / b1Size[0], 1.0 / b1Size[1]);
+        gl.uniform1f(uBlur.uRadius, 2.2);
+        gl.uniform1f(uBlur.uThresh, 0.0);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 
         gl.bindFramebuffer(gl.FRAMEBUFFER, b3FBO);
         gl.viewport(0, 0, b3Size[0], b3Size[1]);
         gl.bindTexture(gl.TEXTURE_2D, b2Tex);
-        gl.uniform1i(gl.getUniformLocation(pBlur, 'uTex'), 0);
-        gl.uniform2f(gl.getUniformLocation(pBlur, 'uTexel'), 1.0 / b2Size[0], 1.0 / b2Size[1]);
-        gl.uniform1f(gl.getUniformLocation(pBlur, 'uRadius'), 2.6);
-        gl.uniform1f(gl.getUniformLocation(pBlur, 'uThresh'), 0.0);
+        gl.uniform1i(uBlur.uTex, 0);
+        gl.uniform2f(uBlur.uTexel, 1.0 / b2Size[0], 1.0 / b2Size[1]);
+        gl.uniform1f(uBlur.uRadius, 2.6);
+        gl.uniform1f(uBlur.uThresh, 0.0);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 
         gl.bindFramebuffer(gl.FRAMEBUFFER, null);
@@ -402,18 +428,18 @@
         bindQuad(pComp);
         gl.activeTexture(gl.TEXTURE0);
         gl.bindTexture(gl.TEXTURE_2D, sceneTex);
-        gl.uniform1i(gl.getUniformLocation(pComp, 'uScene'), 0);
+        gl.uniform1i(uComp.uScene, 0);
         gl.activeTexture(gl.TEXTURE1);
         gl.bindTexture(gl.TEXTURE_2D, b1Tex);
-        gl.uniform1i(gl.getUniformLocation(pComp, 'uBloom1'), 1);
+        gl.uniform1i(uComp.uBloom1, 1);
         gl.activeTexture(gl.TEXTURE2);
         gl.bindTexture(gl.TEXTURE_2D, b2Tex);
-        gl.uniform1i(gl.getUniformLocation(pComp, 'uBloom2'), 2);
+        gl.uniform1i(uComp.uBloom2, 2);
         gl.activeTexture(gl.TEXTURE3);
         gl.bindTexture(gl.TEXTURE_2D, b3Tex);
-        gl.uniform1i(gl.getUniformLocation(pComp, 'uBloom3'), 3);
-        gl.uniform1f(gl.getUniformLocation(pComp, 'uDpr'), currentDpr);
-        gl.uniform1f(gl.getUniformLocation(pComp, 'uTime'), t);
+        gl.uniform1i(uComp.uBloom3, 3);
+        gl.uniform1f(uComp.uDpr, currentDpr);
+        gl.uniform1f(uComp.uTime, t);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 
       }
