@@ -131,7 +131,7 @@ main{position:relative}
 /* 纸面颗粒：极细、静态质感，只做微小抖动 */
 .grain{position:fixed;inset:-80px;z-index:250;pointer-events:none;opacity:.13;animation:grainjit .9s steps(1,end) infinite;will-change:transform;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='512' height='512'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='1' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .47 0 0 0 0 .42 0 0 0 1.5 -.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E");background-size:512px 512px}
 .cover{position:relative;background:rgba(235,230,219,.91)}
-#portfolio-bg{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:-1;pointer-events:none;background:#080a0f}
+#portfolio-bg{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none;background:#080a0f}
 @keyframes grainjit{0%{transform:translate(0,0)}12%{transform:translate(-26px,14px)}25%{transform:translate(18px,-30px)}37%{transform:translate(-12px,-8px)}50%{transform:translate(30px,22px)}62%{transform:translate(-34px,-16px)}75%{transform:translate(10px,28px)}87%{transform:translate(-20px,24px)}100%{transform:translate(0,0)}}
 .lab{font:500 .78rem/1.7 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--mute)}
 .red{color:var(--zhu)}.dk .red{color:var(--zhu-lt)}
@@ -655,7 +655,8 @@ body.menu-open .tc{display:none}
 
 /* ---------- 全局 HDR 背景与场景隔离 ---------- */
 #portfolio-bg{opacity:1;transition:opacity .5s ease}
-body.section-bg-suppressed #portfolio-bg{opacity:0}
+/* 全站背景保持常驻；专区以自身底色完成场景隔离，不再全局关闭背景 */
+main,.contact{position:relative;z-index:1}
 .cover{background:rgba(235,230,219,.72)}
 .s{background:rgba(235,230,219,.72)}
 .s.b2{background:rgba(225,219,205,.76)}
@@ -2847,22 +2848,6 @@ document.body.appendChild(d)},4000)})();
   
 </script>
 
-<script>
-/* 全站 HDR 背景在《近期有雪》与古建 HDR 场景中让位，保留两处专属场景底色。 */
-(() => {
-  const targets = ['screenplay', 'documentary'].map(id => document.getElementById(id)).filter(Boolean);
-  if (!targets.length || !('IntersectionObserver' in window)) return;
-  const active = new Set();
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (entry.isIntersecting) active.add(entry.target.id);
-      else active.delete(entry.target.id);
-    }
-    document.body.classList.toggle('section-bg-suppressed', active.size > 0);
-  }, { threshold: 0.01 });
-  targets.forEach(target => observer.observe(target));
-})();
-</script>
 <script>
 
     (() => {
