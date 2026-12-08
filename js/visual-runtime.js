@@ -3,8 +3,8 @@
   'use strict';
   const scenes = new Map();
   let frameId = 0;
-  let lastFrame = 0;
   let running = false;
+  let inFrame = false;
 
   function stopClock() {
     if (frameId) cancelAnimationFrame(frameId);
@@ -16,7 +16,7 @@
     frameId = 0;
     if (document.hidden || scenes.size === 0) { running = false; return; }
     running = true;
-    lastFrame = now;
+    inFrame = true;
     scenes.forEach((scene, name) => {
       if (!scenes.has(name)) return;
       try { scene(now); }
@@ -25,13 +25,13 @@
         console.error('[VisualRuntime] stopped scene "' + name + '" after an error:', error);
       }
     });
+    inFrame = false;
     if (scenes.size && !document.hidden) frameId = requestAnimationFrame(frame);
     else running = false;
   }
 
   function ensureClock() {
-    if (document.hidden || frameId || scenes.size === 0) return;
-    lastFrame = 0;
+    if (document.hidden || frameId || inFrame || scenes.size === 0) return;
     running = true;
     frameId = requestAnimationFrame(frame);
   }
