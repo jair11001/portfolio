@@ -365,12 +365,29 @@ window.LIGHTNING_MODE = 'strike';
       const blurProg = createProgram(quadVS, blurFS);
       const compProg = createProgram(quadVS, compositeFS);
 
+      // Cache shader bindings once; opening frames no longer query uniform locations repeatedly.
+      const uMain = Object.fromEntries(['uRes','uDpr','uTime','uAT','uTS','uEnergy','uExitFade','uCloudEntry','uTarget','uMode','uSegCount','uSegA','uSegB','uSegC'].map(name => [name, gl.getUniformLocation(mainProg, name)]));
+      const uBlur = Object.fromEntries(['uTex','uTexelSize','uRadius','uThreshold'].map(name => [name, gl.getUniformLocation(blurProg, name)]));
+      const uComp = {
+        uScene: gl.getUniformLocation(compProg, 'uScene'),
+        uBloom: [1,2,3,4].map(i => gl.getUniformLocation(compProg, 'uBloom' + i)),
+        uDpr: gl.getUniformLocation(compProg, 'uDpr'),
+        uTime: gl.getUniformLocation(compProg, 'uTime'),
+        uEnergy: gl.getUniformLocation(compProg, 'uEnergy'),
+        uExitFade: gl.getUniformLocation(compProg, 'uExitFade')
+      };
+
       const quadVBO = gl.createBuffer();
       gl.bindBuffer(gl.ARRAY_BUFFER, quadVBO);
       gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
 
+      const quadAttribs = new Map();
       function bindQuad(prog) {
-        const loc = gl.getAttribLocation(prog, 'aPos');
+        let loc = quadAttribs.get(prog);
+        if (loc === undefined) {
+          loc = gl.getAttribLocation(prog, 'aPos');
+          quadAttribs.set(prog, loc);
+        }
         gl.enableVertexAttribArray(loc);
         gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
       }
@@ -682,20 +699,20 @@ window.LIGHTNING_MODE = 'strike';
         gl.useProgram(mainProg);
         bindQuad(mainProg);
 
-        gl.uniform2f(gl.getUniformLocation(mainProg, 'uRes'), canvas.width, canvas.height);
-        gl.uniform1f(gl.getUniformLocation(mainProg, 'uDpr'), dpr);
-        gl.uniform1f(gl.getUniformLocation(mainProg, 'uTime'), AT * 0.001);
-        gl.uniform1f(gl.getUniformLocation(mainProg, 'uAT'), AT);
-        gl.uniform1f(gl.getUniformLocation(mainProg, 'uTS'), TS);
-        gl.uniform1f(gl.getUniformLocation(mainProg, 'uEnergy'), energy);
-        gl.uniform1f(gl.getUniformLocation(mainProg, 'uExitFade'), exitFade);
-        gl.uniform2f(gl.getUniformLocation(mainProg, 'uCloudEntry'), cloudEntryPt[0], cloudEntryPt[1]);
-        gl.uniform2f(gl.getUniformLocation(mainProg, 'uTarget'), targetPt[0], targetPt[1]);
-        gl.uniform1i(gl.getUniformLocation(mainProg, 'uMode'), MODE === 'strike' ? 1 : 0);
-        gl.uniform1i(gl.getUniformLocation(mainProg, 'uSegCount'), segCount);
-        gl.uniform4fv(gl.getUniformLocation(mainProg, 'uSegA'), segDataA);
-        gl.uniform4fv(gl.getUniformLocation(mainProg, 'uSegB'), segDataB);
-        gl.uniform4fv(gl.getUniformLocation(mainProg, 'uSegC'), segDataC);
+        gl.uniform2f(uMain.uRes, canvas.width, canvas.height);
+        gl.uniform1f(uMain.uDpr, dpr);
+        gl.uniform1f(uMain.uTime, AT * 0.001);
+        gl.uniform1f(uMain.uAT, AT);
+        gl.uniform1f(uMain.uTS, TS);
+        gl.uniform1f(uMain.uEnergy, energy);
+        gl.uniform1f(uMain.uExitFade, exitFade);
+        gl.uniform2f(uMain.uCloudEntry, cloudEntryPt[0], cloudEntryPt[1]);
+        gl.uniform2f(uMain.uTarget, targetPt[0], targetPt[1]);
+        gl.uniform1i(uMain.uMode, MODE === 'strike' ? 1 : 0);
+        gl.uniform1i(uMain.uSegCount, segCount);
+        gl.uniform4fv(uMain.uSegA, segDataA);
+        gl.uniform4fv(uMain.uSegB, segDataB);
+        gl.uniform4fv(uMain.uSegC, segDataC);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 
         // Pass 2: 4 级 HDR 金字塔降采样光晕提取 (Pyramid Bloom)
@@ -710,10 +727,10 @@ window.LIGHTNING_MODE = 'strike';
           gl.viewport(0, 0, bw, bh);
           gl.activeTexture(gl.TEXTURE0);
           gl.bindTexture(gl.TEXTURE_2D, srcTex);
-          gl.uniform1i(gl.getUniformLocation(blurProg, 'uTex'), 0);
-          gl.uniform2f(gl.getUniformLocation(blurProg, 'uTexelSize'), 1.0 / srcW, 1.0 / srcH);
-          gl.uniform1f(gl.getUniformLocation(blurProg, 'uRadius'), i === 0 ? 1.2 : 1.85);
-          gl.uniform1f(gl.getUniformLocation(blurProg, 'uThreshold'), i === 0 ? 0.85 : 0.0);
+          gl.uniform1i(uBlur.uTex, 0);
+          gl.uniform2f(uBlur.uTexelSize, 1.0 / srcW, 1.0 / srcH);
+          gl.uniform1f(uBlur.uRadius, i === 0 ? 1.2 : 1.85);
+          gl.uniform1f(uBlur.uThreshold, i === 0 ? 0.85 : 0.0);
           gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 
           srcTex = bloomTexs[i];
@@ -729,18 +746,18 @@ window.LIGHTNING_MODE = 'strike';
 
         gl.activeTexture(gl.TEXTURE0);
         gl.bindTexture(gl.TEXTURE_2D, hdrTex);
-        gl.uniform1i(gl.getUniformLocation(compProg, 'uScene'), 0);
+        gl.uniform1i(uComp.uScene, 0);
 
         for (let i = 0; i < 4; i++) {
           gl.activeTexture(gl.TEXTURE1 + i);
           gl.bindTexture(gl.TEXTURE_2D, bloomTexs[i]);
-          gl.uniform1i(gl.getUniformLocation(compProg, 'uBloom' + (i + 1)), 1 + i);
+          gl.uniform1i(uComp.uBloom[i], 1 + i);
         }
 
-        gl.uniform1f(gl.getUniformLocation(compProg, 'uDpr'), dpr);
-        gl.uniform1f(gl.getUniformLocation(compProg, 'uTime'), AT * 0.001);
-        gl.uniform1f(gl.getUniformLocation(compProg, 'uEnergy'), energy);
-        gl.uniform1f(gl.getUniformLocation(compProg, 'uExitFade'), exitFade);
+        gl.uniform1f(uComp.uDpr, dpr);
+        gl.uniform1f(uComp.uTime, AT * 0.001);
+        gl.uniform1f(uComp.uEnergy, energy);
+        gl.uniform1f(uComp.uExitFade, exitFade);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 
         // 劈中模式：文字实体受光反射耦合
