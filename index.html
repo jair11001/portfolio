@@ -1062,9 +1062,9 @@ lb.addEventListener('touchend',function(e){if(tx===null)return;var d=e.changedTo
       let W = 0, H = 0, dpr = 1;
       let AT = 0, T0 = 0, raf = 0, over = false;
       let EV = [], TS = 0;
-      const LEAD = 115, RUN = 155, GO_MS = 1280, END_MS = 2100;
+      const LEAD = 115, RUN = 155, GO_MS = 1280;
       const EXIT_FADE_MS = 500; // 最后渐灭质感收尾约 0.5 秒 (500ms)
-      let hideTimer = null, fallbackTimer = null;
+      let hideTimer = null;
 
       // 最多支持 112 条放电线段（主通道 + 竞争先导死胡同分支）传入 GPU 计算连续锥度 SDF
       const MAX_SEGS = 112;
@@ -1588,11 +1588,12 @@ lb.addEventListener('touchend',function(e){if(tx===null)return;var d=e.changedTo
           const cx = (r.left + r.width * 0.5) / Math.max(W, 1) * aspect;
           const cy = (r.top + r.height * 0.5) / Math.max(H, 1);
           startX = cx + rnd(-0.085, 0.085) * aspect;
-          startY = -0.02;
+          startY = -0.03;
           endX = cx + rnd(-0.012, 0.012) * aspect;
-          endY = cy;
+          endY = 1.06;
           cloudEntryPt = [startX, 0.08];
-          targetPt = [endX, endY];
+          // 电弧贯穿完整开场画幅；文字受光中心独立保留在标题位置。
+          targetPt = [endX, cy];
         } else {
           // 纯夜空云地主闪：完整贯穿整个屏幕上下视野
           startX = (0.5 + rnd(-0.18, 0.18)) * aspect;
@@ -1798,23 +1799,31 @@ lb.addEventListener('touchend',function(e){if(tx===null)return;var d=e.changedTo
         while (EV.length && EV[0][0] <= AT) EV.shift()[1]();
         renderFrame();
         if (!over) raf = requestAnimationFrame(tick);
+        else raf = 0;
+      }
+
+      function finishOpening() {
+        if (over) return;
+        over = true;
+        if (raf) cancelAnimationFrame(raf);
+        raf = 0;
+        clearTimeout(hideTimer);
+        hideTimer = null;
+        document.documentElement.classList.remove('opening');
       }
 
       function reveal() {
         if (openEl.classList.contains('go')) return;
         openEl.classList.add('go');
         clearTimeout(hideTimer);
-        hideTimer = setTimeout(() => {
-          over = true;
-          cancelAnimationFrame(raf);
-          document.documentElement.classList.remove('opening');
-        }, 850);
+        // 双幕退场完成后结束唯一一条渲染循环，随后不再重启闪电。
+        hideTimer = setTimeout(finishOpening, 850);
       }
 
       function play() {
-        cancelAnimationFrame(raf);
+        if (raf) cancelAnimationFrame(raf);
         clearTimeout(hideTimer);
-        clearTimeout(fallbackTimer);
+        hideTimer = null;
         over = false;
         T0 = 0;
         AT = 0;
@@ -1828,11 +1837,9 @@ lb.addEventListener('touchend',function(e){if(tx===null)return;var d=e.changedTo
         buildPhysicalLightning();
         EV = [
           [60, () => openEl.classList.add('show')],
-          [GO_MS, reveal],
-          [GO_MS + 350, () => { over = true; }]
+          [GO_MS, reveal]
         ];
         raf = requestAnimationFrame(tick);
-        fallbackTimer = setTimeout(() => { over = true; reveal(); }, END_MS + 5000);
       }
 
       replayBtn.addEventListener('click', play);
@@ -2799,8 +2806,9 @@ document.body.appendChild(d)},4000)})();
 
       let frameId = 0;
       let active = false;
+      let inView = false;
       function frame(now) {
-        if (!active) return;
+        if (!active) { frameId = 0; return; }
         frameId = requestAnimationFrame(frame);
         const dt = Math.min((now - last) / 1000, 0.05);
         last = now;
@@ -2825,13 +2833,29 @@ document.body.appendChild(d)},4000)})();
       }
 
       resize();
+      function syncActivity() {
+        const shouldRun = inView && !document.hidden;
+        if (shouldRun === active) return;
+        active = shouldRun;
+        if (active) {
+          last = performance.now();
+          if (!frameId) frameId = requestAnimationFrame(frame);
+        } else {
+          if (frameId) cancelAnimationFrame(frameId);
+          frameId = 0;
+        }
+      }
       if ('IntersectionObserver' in window) {
-        new IntersectionObserver((entries) => {
-          active = entries[0].isIntersecting;
-          if (active) { last = performance.now(); frameId = requestAnimationFrame(frame); }
-          else cancelAnimationFrame(frameId);
-        }, { rootMargin: '120px 0px' }).observe(section);
-      } else { active = true; requestAnimationFrame(frame); }
+        const observer = new IntersectionObserver((entries) => {
+          inView = entries.some(entry => entry.isIntersecting);
+          syncActivity();
+        }, { rootMargin: '160px 0px', threshold: 0.01 });
+        observer.observe(section);
+      } else {
+        inView = true;
+        syncActivity();
+      }
+      document.addEventListener('visibilitychange', syncActivity);
     })();
   
 </script>
@@ -3314,6 +3338,7 @@ document.body.appendChild(d)},4000)})();
       let elapsed = 0;
       let grainTimer = 0;
       let visible = false;
+      let inView = false;
       let frameId = 0;
 
       function step(now) {
@@ -3450,19 +3475,24 @@ document.body.appendChild(d)},4000)})();
 
       resize();
       seedInitialSnow();
-      const snowObserver = new IntersectionObserver((entries) => {
-        const nextVisible = entries.some(entry => entry.isIntersecting);
-        if (nextVisible && !visible) {
-          visible = true;
+      function syncSnowActivity() {
+        const shouldRun = inView && !document.hidden;
+        if (shouldRun === visible) return;
+        visible = shouldRun;
+        if (visible) {
           lastTime = performance.now();
           if (!frameId) frameId = requestAnimationFrame(step);
-        } else if (!nextVisible && visible) {
-          visible = false;
+        } else {
           if (frameId) cancelAnimationFrame(frameId);
           frameId = 0;
         }
-      }, { threshold: 0.01 });
+      }
+      const snowObserver = new IntersectionObserver((entries) => {
+        inView = entries.some(entry => entry.isIntersecting);
+        syncSnowActivity();
+      }, { rootMargin: '160px 0px', threshold: 0.01 });
       snowObserver.observe(section);
+      document.addEventListener('visibilitychange', syncSnowActivity);
     })();
   
 </script>
