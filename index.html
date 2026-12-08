@@ -655,13 +655,13 @@ body.menu-open .tc{display:none}
 
 /* ---------- 全局 HDR 背景与场景隔离 ---------- */
 #portfolio-bg{opacity:1;transition:opacity .5s ease}
-/* 全站背景保持常驻；专区以自身底色完成场景隔离，不再全局关闭背景 */
+/* HDR 是全站主背景：普通区块保持透明，不再用整块米白纸底覆盖 */
 main,.contact{position:relative;z-index:1}
-.cover{background:rgba(235,230,219,.72)}
-.s{background:rgba(235,230,219,.72)}
-.s.b2{background:rgba(225,219,205,.76)}
-.s.dk,.contact{background:linear-gradient(180deg,rgba(16,18,23,.76),rgba(5,7,10,.80))}
-.s.dk2{background:rgba(6,8,12,.78)}
+.cover,.s,.s.b2{background:transparent}
+/* 深色内容区只保留轻薄遮罩，允许全局 HDR 光影透出 */
+.s.dk,.contact{background:linear-gradient(180deg,rgba(16,18,23,.24),rgba(5,7,10,.30))}
+.s.dk2{background:rgba(6,8,12,.24)}
+/* 两个专属场景保持独立、不透出全站 HDR */
 #screenplay{background:linear-gradient(180deg,#101217 0%,#080a0e 100%)}
 #documentary{background:radial-gradient(ellipse 60% 50% at 82% 22%,rgba(217,178,106,.10),transparent 70%),#05070a}
 #open{isolation:isolate}
