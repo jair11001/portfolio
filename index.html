@@ -494,10 +494,10 @@ body.menu-open .tc{display:none}
 /* 开场双幕：幕布实体遮幅位于闪电层下方，闪电越过幕布；上下幕以独立关键帧向外打开。 */
 /* 图层顺序：闪电画布在底层；上下实体幕布在最上层，不能被不透明 WebGL 画布遮挡。 */
 #open #gl-stage{z-index:1;opacity:1;transition:opacity .22s ease}
-#open .h{z-index:4;opacity:1;visibility:hidden;background:linear-gradient(180deg,#24151a 0%,#160d12 46%,#0d090d 100%);transform:translate3d(0,0,0);will-change:transform;backface-visibility:hidden;transition:none}
+#open .h{z-index:4;opacity:1;visibility:hidden;background:#000;transform:translate3d(0,0,0);will-change:transform;backface-visibility:hidden;transition:none}
 #open.go .h{visibility:visible}
-#open .a{box-shadow:0 1px 0 rgba(255,224,190,.78),0 18px 48px rgba(0,0,0,.48),inset 0 -1px 0 rgba(255,235,215,.16)}
-#open .b{box-shadow:0 -1px 0 rgba(255,224,190,.78),0 -18px 48px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,235,215,.16)}
+#open .a{box-shadow:0 18px 48px rgba(0,0,0,.48)}
+#open .b{box-shadow:0 -18px 48px rgba(0,0,0,.48)}
 #open.go #gl-stage{opacity:0}
 #open .t{z-index:5}
 #open .opening-glow{z-index:6}
