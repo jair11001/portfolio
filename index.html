@@ -366,7 +366,6 @@ body.menu-open .nav{color:var(--on);background:transparent;backdrop-filter:none}
 .sop p{font-size:.93rem;line-height:2;color:var(--ink-2);margin:0}
 /* ---------- 09 剧本 ---------- */
 #screenplay{overflow:hidden}
-#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 #screenplay>.w{position:relative;z-index:1}
 .sp-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 48px;flex-wrap:wrap;padding-bottom:clamp(28px,3.6vw,52px);border-bottom:1px solid var(--on-line)}
 .sp-head h3{margin:16px 0 0 -.4em;font:700 clamp(52px,9vw,140px)/1.05 var(--cn);letter-spacing:var(--ls-display);white-space:nowrap;text-wrap:nowrap}
@@ -538,48 +537,19 @@ body.menu-open .tc{display:none}
 @keyframes rec{0%,45%{opacity:.85;box-shadow:0 0 4px 0 rgba(236,64,50,.6),0 0 10px 2px rgba(236,64,50,.22)}60%,100%{opacity:.14;box-shadow:0 0 1px 0 rgba(236,64,50,.15),0 0 3px 1px rgba(236,64,50,.06)}}
 /* 柔和暗角：只压四角，不染色 */
 .lens{position:fixed;inset:0;z-index:89;pointer-events:none;background:radial-gradient(ellipse 140% 120% at 50% 50%,transparent 66%,rgba(16,10,4,.12))}
-/* 首屏漏光：光从画框右缘「渗」进来，贴边最亮（奶黄），向内依次是琥珀、橙、深赭；
-   纵向被不规则蒙版切出明暗，再叠一道斜向窄光带和顶边暖光。动得极慢，并带片门式的整体明暗抖动。 */
-.cover{position:relative}
-.leak{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;animation:leak-gate 11s linear infinite}
-.leak i{position:absolute;display:block;will-change:transform,opacity}
-.leak i:nth-child(1){right:-3vw;top:-6%;width:36vw;height:112%;
-  background:linear-gradient(270deg,rgba(255,226,150,.92) 0%,rgba(250,176,70,.66) 16%,rgba(232,120,42,.38) 38%,rgba(190,74,32,.16) 64%,rgba(150,50,28,0) 100%);
-  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 9%,rgba(0,0,0,.45) 30%,rgba(0,0,0,.92) 47%,rgba(0,0,0,.28) 70%,rgba(0,0,0,.6) 86%,transparent 100%);
-  mask-image:linear-gradient(180deg,transparent 0,#000 9%,rgba(0,0,0,.45) 30%,rgba(0,0,0,.92) 47%,rgba(0,0,0,.28) 70%,rgba(0,0,0,.6) 86%,transparent 100%);
-  filter:blur(16px);animation:leak-a 24s ease-in-out infinite alternate}
-.leak i:nth-child(2){right:15vw;top:-8%;width:4.5vw;height:112%;
-  background:linear-gradient(90deg,rgba(255,170,70,0),rgba(255,176,76,.42) 50%,rgba(255,170,70,0));
-  -webkit-mask-image:linear-gradient(180deg,transparent 4%,#000 22%,rgba(0,0,0,.35) 52%,#000 78%,transparent 100%);
-  mask-image:linear-gradient(180deg,transparent 4%,#000 22%,rgba(0,0,0,.35) 52%,#000 78%,transparent 100%);
-  filter:blur(9px);transform:skewX(-9deg);animation:leak-b 30s ease-in-out infinite alternate}
-.leak i:nth-child(3){right:0;top:-5vh;width:58vw;height:20vh;
-  background:linear-gradient(180deg,rgba(255,206,120,.5),rgba(244,150,56,.2) 55%,rgba(244,150,56,0));
-  -webkit-mask-image:linear-gradient(270deg,#000 0,rgba(0,0,0,.6) 45%,transparent 100%);
-  mask-image:linear-gradient(270deg,#000 0,rgba(0,0,0,.6) 45%,transparent 100%);
-  filter:blur(12px);animation:leak-c 19s ease-in-out infinite alternate}
-@keyframes leak-gate{0%,100%{opacity:1}6%{opacity:.9}11%{opacity:1}34%{opacity:.94}39%{opacity:1}63%{opacity:.88}68%{opacity:.98}86%{opacity:.93}}
-@keyframes leak-a{0%{transform:translateX(0);opacity:.92}100%{transform:translateX(-4vw);opacity:1}}
-@keyframes leak-b{0%{transform:skewX(-9deg) translateX(0);opacity:.7}100%{transform:skewX(-6deg) translateX(-7vw);opacity:1}}
-@keyframes leak-c{0%{transform:translateX(0);opacity:.7}100%{transform:translateX(-6vw);opacity:1}}
 /* ---------- 19 开场：雷击 BAI JIE，全程 < 2 秒（闪电见页尾脚本） ---------- */
-#open{display:none;position:fixed;inset:0;z-index:300;pointer-events:none}
+/* ---------- 19 开场：暗房显影与双幕开启 ---------- */
+#open{display:none;position:fixed;inset:0;z-index:300;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse 75% 55% at 50% 48%,rgba(104,72,39,.24),transparent 70%),#050609}
 .opening #open{display:block}
-#open .h{position:absolute;left:0;right:0;height:50.3%;background:#0B0A09;transition:transform .6s var(--ease-io)}
-#open .a{top:0}
-#open .b{bottom:0}
-#open .t{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:clamp(18px,2.6vw,30px);font:800 clamp(48px,7.4vw,96px)/1 var(--sans);font-feature-settings:"cv08" 1;letter-spacing:0;opacity:0;transition:opacity .35s}
-#open .t::after{content:"";width:0;height:1px;background:var(--zhu-lt);transition:width .4s var(--ease-io) .05s}
-#open .tx{text-transform:uppercase;display:flex;justify-content:center;color:#6F685D;will-change:transform}
-#open .tx i{display:block;flex:none;width:.86em;text-align:center;font-style:normal}
-#open .tx i.sp{width:.5em}
-#bolt{position:absolute;inset:0;width:100%;height:100%;transition:opacity .3s}
-#open.show .t{opacity:1}
-#open.show .t::after{width:min(260px,44vw)}
-#open.go .a{transform:translateY(-101%)}
-#open.go .b{transform:translateY(101%)}
-#open.go .t{opacity:0;transition-duration:.25s}
-#open.go #bolt{opacity:0}
+#open .h{position:absolute;left:0;right:0;height:50.3%;background:linear-gradient(180deg,#090a0e,#050609);transition:transform .68s var(--ease-io)}
+#open .a{top:0}#open .b{bottom:0}
+#open .t{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:clamp(18px,2.6vw,30px);font:600 clamp(48px,7.4vw,96px)/1 var(--sans);opacity:0;transition:opacity .55s ease}
+#open .t::after{content:"";width:0;height:1px;background:linear-gradient(90deg,transparent,#F4D49A,transparent);transition:width .55s var(--ease-io) .08s}
+#open .tx{text-transform:uppercase;display:flex;justify-content:center;color:#E7C88E;text-shadow:0 0 12px rgba(244,205,135,.22),0 0 42px rgba(218,160,82,.18);will-change:opacity}
+#open .tx i{display:block;flex:none;width:.86em;text-align:center;font-style:normal}#open .tx i.sp{width:.5em}
+#open .opening-glow{position:absolute;inset:-20%;background:radial-gradient(ellipse 28% 16% at 50% 48%,rgba(255,228,174,.22),rgba(203,151,82,.08) 38%,transparent 72%);filter:blur(22px);opacity:0;transform:scale(.78);transition:opacity .9s ease,transform 1.2s cubic-bezier(.16,.84,.24,1)}
+#open.show .t{opacity:1}#open.show .t::after{width:min(260px,44vw)}#open.show .opening-glow{opacity:1;transform:scale(1.12)}
+#open.go .a{transform:translateY(-101%)}#open.go .b{transform:translateY(101%)}#open.go .t{opacity:0;transition-duration:.28s}#open.go .opening-glow{opacity:0;transition-duration:.45s}
 /* ---------- 21 响应式（统一放在最后，保证覆盖顺序正确） ---------- */
 @media(max-width:1080px){
   .links{gap:4px 14px}.links a{font-size:.74rem}
@@ -673,9 +643,33 @@ body.menu-open .tc{display:none}
 .grain{opacity:.07}
 .media.has-image img{cursor:zoom-in}
 
+
+/* ---------- 23 统一暗房背景与联系入口 ---------- */
+html{background:#07090d}
+body{position:relative;isolation:isolate;background:transparent}
+#portfolio-bg{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:-1;pointer-events:none;background:#080a0f}
+.cover{position:relative;background:rgba(235,230,219,.91)}
+.s:not(.dk):not(.b2){background:rgba(235,230,219,.90)}
+.s.b2{background:rgba(225,219,205,.91)}
+.s.dk,.contact{background:linear-gradient(180deg,rgba(16,18,23,.91),rgba(5,7,10,.94));color:var(--on)}
+.s.dk2{background:rgba(6,8,12,.88)}
+#documentary{background:radial-gradient(ellipse 60% 50% at 82% 22%,rgba(217,178,106,.10),transparent 70%),rgba(5,7,10,.86)}
+#documentary>.w{position:relative;z-index:1}
+#architecture-gl-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:auto;touch-action:pan-y;opacity:.9}
+.contact-projects{display:grid;gap:9px;margin:clamp(18px,2vw,26px) 0}
+.contact-project-link,.contact-product-link{color:#E6C58C;text-decoration:none;text-shadow:0 0 9px rgba(230,197,140,.34),0 0 24px rgba(207,157,84,.2);transition:color .3s ease,text-shadow .3s ease}
+.contact-project-link{display:inline-flex;align-items:center;gap:.55em;width:max-content;max-width:100%;font:600 clamp(16px,1.25vw,19px)/1.7 var(--cn);letter-spacing:.04em}
+.contact-project-link span{font:400 .85em var(--sans);opacity:.78}
+.contact-platform{margin:0;color:var(--on-mute);font-size:.94rem;line-height:1.9}
+.contact-product-link{font-weight:700;white-space:nowrap}
+.contact-project-link:hover,.contact-product-link:hover{color:#FFF0C9;text-shadow:0 0 12px rgba(255,226,170,.7),0 0 34px rgba(224,174,102,.38)}
+@media(max-width:640px){#portfolio-bg{opacity:.92}.contact-project-link{font-size:16px}.contact-platform{font-size:.88rem}#architecture-gl-canvas{opacity:.72}}
+@media(prefers-reduced-motion:reduce){#open .h,#open .t,#open .opening-glow{transition:none}}
+
 </style>
 </head>
 <body>
+<canvas id="portfolio-bg" aria-hidden="true"></canvas>
 <div class="grain" aria-hidden="true"></div>
 <nav class="nav" aria-label="主导航"><div class="w bar">
   <a class="brand" href="#top">BAI JIE</a>
@@ -684,8 +678,8 @@ body.menu-open .tc{display:none}
 </div><div class="prog"></div></nav>
 <div class="sheet" id="sheet" aria-hidden="true"></div>
 <div class="tc" aria-hidden="true"><i class="rec"></i><span class="tc-sc"></span></div><div class="lens" aria-hidden="true"></div>
-<div id="open" aria-hidden="true"><div class="h a"></div><div class="h b"></div><div class="t"><span class="tx" aria-label="BAI JIE"><i>B</i><i>A</i><i>I</i><i class="sp"></i><i>J</i><i>I</i><i>E</i></span></div><canvas id="bolt"></canvas></div>
-<main id="top"><div class="cover"><div class="leak" aria-hidden="true"><i></i><i></i><i></i></div>
+<div id="open" aria-hidden="true"><div class="h a"></div><div class="h b"></div><div class="t"><span class="tx" aria-label="BAI JIE"><i>B</i><i>A</i><i>I</i><i class="sp"></i><i>J</i><i>I</i><i>E</i></span></div><div class="opening-glow" aria-hidden="true"></div></div>
+<main id="top"><div class="cover">
 <header class="hero w" id="about" data-sec="about">
   <div class="mast lab fade" style="--d:.1s"><span>About&nbsp;— Portfolio</span><span>截止 2026 年 12 月 1 日</span></div>
   <div class="hg">
@@ -764,7 +758,7 @@ body.menu-open .tc{display:none}
   <div class="orow" data-group="jinshi-material"></div>
 </div></section>
 <!-- 04 SCREENPLAY -->
-<section class="s dk" id="screenplay" data-sec="screenplay"><canvas id="snow" aria-hidden="true"></canvas><div class="w">
+<section class="s dk" id="screenplay" data-sec="screenplay"><div class="w">
   <header class="sp-head">
     <div class="rv"><div class="lab">Original screenplay&nbsp;· 2025</div><div class="mk"><h3>《近期有雪》</h3></div></div>
     <div class="sp-sub"><p class="en">THE LOOMING SNOW</p><p class="tag">一部关于出走与代际、现实与理想的故事。</p></div>
@@ -782,7 +776,7 @@ body.menu-open .tc{display:none}
   <div class="next"><div class="next-in rv"><div class="lab">Coming Soon</div><div class="mk"><h3>剧本《双姝》</h3></div><p>正在创作中</p></div></div>
 </div></section>
 <!-- 05 DOCUMENTARY -->
-<section class="s dk dk2" id="documentary" data-sec="documentary"><div class="doc-art" aria-hidden="true"></div><div class="w">
+<section class="s dk dk2" id="documentary" data-sec="documentary"><canvas id="architecture-gl-canvas" aria-hidden="true"></canvas><div class="w">
   <div class="doc-top">
     <div class="doc-copy">
       <div class="sh rv"><span class="no">Documentary</span><div><div class="mk"><h3>纪录片《守塔人·赵玉山》</h3></div><p>2025 年 3 月摄制，担任导演、摄影与制片。</p></div></div>
@@ -865,7 +859,13 @@ body.menu-open .tc{display:none}
 <section class="contact" id="contact" data-sec="contact"><div class="w">
   <div class="contact-grid">
     <div class="contact-head rv"><div class="lab">Contact</div><div class="mk"><h2>让下一段实践，<br>从这里开始。</h2></div></div>
-    <div class="contact-body"><p>欢迎围绕电影内容、项目策划、影像创作、学术交流展开合作。</p><a class="contact-mail" href="mailto:shanshifilm@163.com">shanshifilm@163.com</a></div>
+    <div class="contact-body">
+<p>欢迎围绕电影内容、项目策划、影像创作、学术交流展开合作。</p>
+<div class="contact-projects">
+<a class="contact-project-link" href="https://jszc2023.pages.dev/" target="_blank" rel="noopener noreferrer">晋师在场独立网站 <span aria-hidden="true">↗</span></a>
+<p class="contact-platform">为专业编剧开发的创作平台·<a class="contact-product-link" href="https://screenwriter-presence.pages.dev/" target="_blank" rel="noopener noreferrer">编剧在场</a>·现已上线</p>
+</div>
+<a class="contact-mail" href="mailto:shanshifilm@163.com">shanshifilm@163.com</a></div>
   </div>
   <div class="contact-foot"><span>BAI JIE&nbsp;— Portfolio, Vol. 01&nbsp;— 2026</span><span>Film / Culture / Production / Research</span></div>
 </div></section>
@@ -1023,172 +1023,20 @@ document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))
   if(e.key==='Escape')close();else if(e.key==='ArrowLeft')show(pos-1);else if(e.key==='ArrowRight')show(pos+1)});
 var tx=null;lb.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
 lb.addEventListener('touchend',function(e){if(tx===null)return;var d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)show(pos+(d<0?1:-1));tx=null});
-/* ---------- snow over 《近期有雪》 ---------- */
-(function(){var sec=$('#screenplay'),cv=$('#snow');if(!cv||RM)return;var ctx=cv.getContext('2d'),W,H,dpr,flakes=[],run=false,raf;
-  function size(){dpr=Math.min(devicePixelRatio||1,2);W=sec.offsetWidth;H=sec.offsetHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
-    var n=Math.round(Math.min(132,W*H/13333));flakes=[];for(var i=0;i<n;i++)flakes.push(mk(true))}
-  function mk(any){var z=Math.random();return{x:Math.random()*W,y:any?Math.random()*H:-10,r:.72+z*2.52,v:.25+z*.75,ph:Math.random()*6.28,a:.25+z*.5}}
-  function tick(){ctx.clearRect(0,0,W,H);for(var i=0;i<flakes.length;i++){var f=flakes[i];f.y+=f.v;f.ph+=.012;f.x+=Math.sin(f.ph)*.35;
-      if(f.y>H+10)flakes[i]=mk(false);ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.283);ctx.fillStyle='rgba(240,234,222,'+f.a+')';ctx.fill()}
-    if(run)raf=requestAnimationFrame(tick)}
-  size();
-  if('ResizeObserver' in window){var st;new ResizeObserver(function(){clearTimeout(st);st=setTimeout(size,150)}).observe(sec)}else addEventListener('resize',function(){clearTimeout(cv._t);cv._t=setTimeout(size,200)});
-  new IntersectionObserver(function(es){run=es[0].isIntersecting;cancelAnimationFrame(raf);if(run)tick()}).observe(sec);
-})();
+
 })();
 </script>
+
 <script>
-/* 纪录片背景：重檐庑殿顶宫殿（三层台基、十柱九间、上下两重檐）。全部由线条生成，按 1000×480 自身比例绘制 */
+/* 暗房显影开场：姓名渐显、琥珀光场呼吸、上下幕布开启；不再使用闪电。 */
 (function(){
-var box=document.querySelector('.doc-art');
-if(!box)return;
-var P=[],R=Math.round,i,k,x,d;
-function mirror(p){var n=0;return p.replace(/-?\d+(\.\d+)?/g,function(v){return (n++%2===0)?String(1000-(+v)):v})}
-function rect(x1,y1,x2,y2){return 'M'+x1+' '+y1+'H'+x2+'V'+y2+'H'+x1+'Z'}
-/* 台基：三层须弥座，每层内收一道束腰线 */
-[[60,508,940,540],[100,476,900,508],[140,444,860,476]].forEach(function(t){
-  P.push(rect(t[0],t[1],t[2],t[3])+'M'+t[0]+' '+(t[1]+7)+'H'+t[2]+'M'+t[0]+' '+(t[3]-7)+'H'+t[2]);
-});
-/* 栏杆：顶层通排，下两层只露出两侧 */
-d='M140 431H860M140 437H860';for(x=140;x<=860;x+=16)d+='M'+x+' 444V429';P.push(d);
-d='';[[60,100],[900,940]].forEach(function(r){d+='M'+r[0]+' 497H'+r[1];for(x=r[0];x<=r[1];x+=10)d+='M'+x+' 508V497'});
-[[100,140],[860,900]].forEach(function(r){d+='M'+r[0]+' 465H'+r[1];for(x=r[0];x<=r[1];x+=10)d+='M'+x+' 476V465'});P.push(d);
-/* 御路与踏跺 */
-d='M462 540L470 444M538 540L530 444M490 540V444M510 540V444';for(i=0;i<8;i++){var yy=540-i*12;d+='M'+(462+i*1)+' '+yy+'H'+(538-i*1)}P.push(d);
-/* 殿身：十柱九间，额枋，斗拱，隔扇门窗 */
-var cols=[];for(k=0;k<10;k++)cols.push(R(190+k*620/9));
-d='';cols.forEach(function(c){d+='M'+(c-4)+' 444V376M'+(c+4)+' 444V376'});P.push(d);
-P.push('M176 376H824M176 384H824M176 392H824M176 352H824M176 346H824');
-d='';for(k=0;k<9;k++){var cx=R((cols[k]+cols[k+1])/2);d+='M'+(cx-16)+' 360H'+(cx+16)+'M'+(cx-9)+' 367H'+(cx+9)+'M'+cx+' 376V354M'+(cols[k]+0)+' 376V352'}
-d+='M'+cols[9]+' 376V352';P.push(d);
-d='';for(k=2;k<7;k++){var a=cols[k]+7,b=cols[k+1]-7;d+=rect(a,396,b,444);for(x=a+7;x<b;x+=7)d+='M'+x+' 396V444';d+='M'+a+' 410H'+b+'M'+a+' 430H'+b}
-P.push(d);
-d='';[0,1,7,8].forEach(function(k){var a=cols[k]+7,b=cols[k+1]-7;d+=rect(a,400,b,428);for(x=a+8;x<b;x+=8)d+='M'+x+' 400V428';for(var y=408;y<428;y+=8)d+='M'+a+' '+y+'H'+b});P.push(d);
-/* 下檐：翘角飞檐 + 檐椽 */
-d='';for(x=204;x<=796;x+=7)d+='M'+x+' 340V352';
-P.push('M108 308Q138 340 190 340H810Q862 340 892 308M122 304Q148 334 196 334H804Q852 334 878 304'+d);
-/* 下层屋面：两坡曲线 + 瓦垄 */
-d='M196 334Q236 300 262 262H738Q764 300 804 334';for(k=0;k<=26;k++){var t=k/26;d+='M'+R(196+608*t)+' 334L'+R(262+476*t)+' 262'}P.push(d);
-/* 上层殿身 + 上檐 */
-d=rect(290,240,710,262);for(x=290+35;x<710;x+=35)d+='M'+x+' 240V262';for(x=300;x<=700;x+=7)d+='M'+x+' 232V240';
-P.push(d+'M232 200Q262 232 312 232H688Q738 232 768 200M246 196Q270 226 318 226H682Q730 226 754 196');
-/* 上层屋面（庑殿顶）：四坡 + 正脊 */
-d='M318 226Q372 186 392 118H608Q628 186 682 226';for(k=0;k<=20;k++){var u=k/20;d+='M'+R(318+364*u)+' 226L'+R(392+216*u)+' 118'}d+='M396 126H604';P.push(d);
-/* 正脊两端的鸱吻 */
-var cw='M394 118C372 118 362 104 368 84C374 92 382 90 386 80C390 96 400 100 404 118';
-P.push(cw);P.push(mirror(cw));
-box.innerHTML='<svg viewBox="0 70 1000 480" focusable="false">'+P.map(function(p,n){return '<path pathLength="1" d="'+p+'" style="--i:'+n+'"/>'}).join('')+'</svg>';
-if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)box.classList.add('in');
-else new IntersectionObserver(function(es,o){if(es[0].isIntersecting){box.classList.add('in');o.disconnect()}},{threshold:.15}).observe(box);
-})();
-</script>
-<script>
-/* 开屏：一道闪电自上而下劈穿整个页面，掠过 BAI JIE。幕布在 M.go 分开、再 0.6 秒收尾，全程约 1.6 秒（< 2 秒）。
-   时序：0.06s 字出现 → 0.11s 先导自云底向下生长并分叉 → 回击自下而上点亮整棵电树
-   （实心白芯 + 窄边冷光），天幕随之闪亮、两次回闪后衰减 → 幕布分开。
-   不做冲击环、拉丝光、火星、震颤，名字只被闪电照亮，不形变。
-   整段按真实时间计时：即使掉帧，幕布也准点在 M.go 分开。 */
-(function(){
-var h=document.documentElement,o=document.getElementById('open'),M=window.OPEN_MS||{go:1000,end:1700};
-if(!h.classList.contains('opening')||!o)return;
-var cv=document.getElementById('bolt'),ctx=cv.getContext('2d'),tx=o.querySelector('.tx');
-var W,H,S,dpr,AT=0,T0=0,raf=0,over=false,EV,TS,bolts=[];
-var LEAD=110,RUN=170;
-function size(){dpr=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;S=Math.max(.55,Math.min(1.4,Math.min(W/1100,H/800)));
-  cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}
-function rnd(a,b){return a+Math.random()*(b-a)}
-function gs(){return (Math.random()+Math.random()+Math.random()+Math.random()-2)*1.73}
-function mix(a,b,t){return a+(b-a)*t}
-function rgb(r,g,b,e){return 'rgba('+r+','+g+','+b+','+Math.max(0,Math.min(1,e)).toFixed(3)+')'}
-/* 中点位移：把一条直线反复折断、横向错位，得到自然的锯齿折线 */
-function jag(a,b,amp,minL){
-  var pts=[a,b],more=true,it=0,i,nx;
-  while(more&&it++<9){more=false;nx=[pts[0]];
-    for(i=0;i<pts.length-1;i++){var p=pts[i],q=pts[i+1],dx=q[0]-p[0],dy=q[1]-p[1],L=Math.hypot(dx,dy);
-      if(L>minL){var g=Math.max(-2.2,Math.min(2.2,gs()))*L*amp;nx.push([(p[0]+q[0])/2-dy/L*g,(p[1]+q[1])/2+dx/L*g]);more=true}
-      nx.push(q)}
-    pts=nx}
-  return pts}
-/* 折线 → 带时间与粗细的线段：ta 是该段"长出来"的时刻，w 沿全长由 w0 渐细到 w1 */
-function poly(pts,t0,v,w0,w1,cls){
-  var d=[0],L=0,i,segs=[];
-  for(i=1;i<pts.length;i++){L+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);d.push(L)}
-  for(i=1;i<pts.length;i++){var u=(d[i-1]+d[i])/2/L;
-    segs.push({x1:pts[i-1][0],y1:pts[i-1][1],x2:pts[i][0],y2:pts[i][1],ta:t0+d[i]/v,w:w0+(w1-w0)*u,cls:cls})}
-  return{pts:pts,d:d,L:L,t0:t0,v:v,segs:segs}}
-/* 在一条电弧上分叉：枝杈越细越短，主干附近的枝向下斜出，云底附近的枝可以横向、向上 */
-function fork(b,P,cls,n,maxY,reach){
-  var minL=H/55,k;
-  for(k=0;k<n;k++){
-    var i=2+Math.floor(Math.random()*Math.max(1,P.pts.length-5)),p=P.pts[i];
-    if(!p||p[1]>maxY)continue;
-    var pa=P.pts[Math.max(0,i-5)],pb=P.pts[Math.min(P.pts.length-1,i+5)],a0=Math.atan2(pb[1]-pa[1],pb[0]-pa[0]);
-    var side=Math.random()<.5?-1:1,a=a0+side*rnd(.35,.95);
-    if(Math.sin(a)<.12&&p[1]>H*.3)a=Math.PI/2+side*rnd(.25,.8);
-    var len=reach*rnd(.55,1.1)*(1-p[1]/H*.35),ex=p[0]+Math.cos(a)*len,ey=Math.min(maxY+H*.04,p[1]+Math.sin(a)*len);
-    var w0=P.segs[i-1].w*(cls===1?.5:.55),BP=poly(jag([p[0],p[1]],[ex,ey],.2,minL),P.t0+P.d[i]/P.v,P.v*.85,w0,Math.max(.35*S,w0*.14),cls);
-    b.polys.push(BP);
-    if(cls===1)fork(b,BP,2,Math.random()<.65?2:1,maxY,reach*.38)}}
-/* 一道完整的闪电：主干 + 分叉。sc 为粗细系数，k 为亮度系数 */
-function mkBolt(x0,x1,y1,t0,dur,sc,k,nf){
-  var pts=jag([x0,-20],[x1,y1],.14,H/60),L=0,i;
-  for(i=1;i<pts.length;i++)L+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);
-  var w0=3.4*S*sc,P=poly(pts,t0,L/dur,w0,w0*.38,0),b={polys:[P],ts:t0+dur,iy:y1,k:k};
-  fork(b,P,1,nf,y1*.92,H*.2*(.6+.4*sc));
-  return b}
-function build(){
-  var r=tx.getBoundingClientRect(),cx=r.left+r.width/2;
-  /* 一道主干：自顶边出发、劈到底边，中段落在名字附近；分叉向两侧伸展 */
-  var m=mkBolt(cx+rnd(-.1,.1)*W,cx+rnd(-.06,.06)*W,H+20,LEAD,RUN,1.15,1,12);
-  TS=m.ts;bolts=[m]}
-/* 亮度包络：回击一发爆亮，随后两次回闪，再拖一条余辉。r = 距回击的毫秒数 */
-function env(r){if(r<0)return 0;
-  return Math.min(1,.07*Math.exp(-r/160)+Math.exp(-r/75)+(r>=120?.62*Math.exp(-(r-120)/60):0)+(r>=225?.42*Math.exp(-(r-225)/55):0))}
-function draw(){
-  var i,j,k,g,b,s,r0=AT-TS,f=0,key;
-  ctx.globalCompositeOperation='source-over';ctx.clearRect(0,0,W,H);
-  for(i=0;i<bolts.length;i++){b=bolts[i];b.e=env(AT-b.ts)*b.k;f+=b.e}
-  f=Math.min(1,f);
-  /* 光：只有天幕冷光，随闪电的亮度包络起落（叠加混合） */
-  ctx.globalCompositeOperation='lighter';
-  if(f>.004){g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(150,165,255,'+(.24*f)+')');g.addColorStop(1,'rgba(70,80,200,'+(.09*f)+')');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
-  /* 电树：先导阶段是细亮的线；回击扫过之后，是实心白芯 + 窄边冷光，粗细沿长度渐变 */
-  ctx.globalCompositeOperation='source-over';
-  ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
-  for(i=0;i<bolts.length;i++){b=bolts[i];
-    var lead=new Path2D(),leadAny=false,GL=[new Path2D(),new Path2D(),new Path2D()],gAny=[0,0,0],B={};
-    for(j=0;j<b.polys.length;j++){var sg=b.polys[j].segs;
-      for(k=0;k<sg.length;k++){s=sg[k];if(s.ta>AT)break;
-        if(AT<b.ts+Math.max(0,(b.iy-(s.y1+s.y2)/2)/H)*45){lead.moveTo(s.x1,s.y1);lead.lineTo(s.x2,s.y2);leadAny=true}
-        else{var wb=Math.max(.4,Math.round(s.w*3)/3);key=s.cls+'_'+wb;
-          if(!B[key])B[key]={P:new Path2D(),w:wb,cls:s.cls};
-          B[key].P.moveTo(s.x1,s.y1);B[key].P.lineTo(s.x2,s.y2);GL[s.cls].moveTo(s.x1,s.y1);GL[s.cls].lineTo(s.x2,s.y2);gAny[s.cls]=1}}}
-    if(leadAny){ctx.strokeStyle='rgba(120,135,255,.12)';ctx.lineWidth=5*S;ctx.stroke(lead);ctx.strokeStyle='rgb(206,218,255)';ctx.lineWidth=Math.max(1,1.3*S);ctx.stroke(lead)}
-    if(b.e>.01){var gw=[20,9,5],th=.5+.5*Math.min(1,b.e);
-      for(k=0;k<3;k++)if(gAny[k]){ctx.strokeStyle='rgba(120,140,255,'+(.09*b.e)+')';ctx.lineWidth=gw[k]*S*th;ctx.stroke(GL[k])}
-      for(key in B){ctx.strokeStyle=rgb(160,176,255,.7*Math.pow(b.e,1+B[key].cls*.4));ctx.lineWidth=(B[key].w*th)*2.2+1.6*S;ctx.stroke(B[key].P)}
-      for(key in B){ctx.strokeStyle=rgb(255,255,255,Math.pow(b.e,.8+B[key].cls*.3));ctx.lineWidth=Math.max(.5,B[key].w*th);ctx.stroke(B[key].P)}}}
-  ctx.restore();
-  /* BAI JIE：只被同一道光照亮，不下压、不形变、不震颤 */
-  var ft=Math.min(1,f*1.7),cool=r0>=0?Math.max(0,Math.min(1,r0/360)):0,cr=mix(mix(111,232,cool),255,ft),cg=mix(mix(104,226,cool),255,ft),cb=mix(mix(93,212,cool),255,ft);
-  tx.style.color='rgb('+Math.round(cr)+','+Math.round(cg)+','+Math.round(cb)+')';
-  tx.style.textShadow=ft>.02?'0 0 8px rgba(6,6,26,'+(.85*ft)+'),0 0 '+(2+ft*6)+'px rgba(255,255,255,'+ft+'),0 0 '+(16+ft*30)+'px rgba(170,185,255,'+(.8*ft)+')':'none';}
-function frame(now){
-  if(!T0)T0=now;AT=now-T0;
-  while(EV.length&&EV[0][0]<=AT)EV.shift()[1]();
-  draw();
-  if(!over)raf=requestAnimationFrame(frame)}
-function go(){
-  if(o.classList.contains('go'))return;
-  o.classList.add('go');if(window.__heroGo)window.__heroGo();
-  setTimeout(function(){h.classList.remove('opening');try{sessionStorage.setItem('opened','1')}catch(e){}},700)}
-try{
-  size();addEventListener('resize',size);build();
-  EV=[[60,function(){o.classList.add('show')}],[M.go,go],[M.go+250,function(){over=true;ctx.clearRect(0,0,W,H)}]];
-  raf=requestAnimationFrame(frame);
-}catch(err){over=true;o.classList.add('show');setTimeout(go,300)}
-/* 兜底：标签页在后台、rAF 被暂停时，也要能进入主页 */
-setTimeout(function(){over=true;go()},M.end+6000);
+ var root=document.documentElement,cover=document.getElementById('open');
+ if(!root.classList.contains('opening')||!cover)return;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){root.classList.remove('opening');return;}
+ var start=performance.now(),go=1080,end=1680,raf=0;
+ cover.classList.add('show');
+ function frame(now){var elapsed=now-start;if(elapsed>=go)cover.classList.add('go');if(elapsed>=end){root.classList.remove('opening');cover.remove();cancelAnimationFrame(raf);return;}raf=requestAnimationFrame(frame);}
+ raf=requestAnimationFrame(frame);
 })();
 </script>
 <script>
@@ -1209,6 +1057,980 @@ setTimeout(function(){var r=window.__img||{ok:0,fail:[]},d=document.createElemen
 d.style.cssText='position:fixed;right:12px;bottom:12px;z-index:9999;max-width:min(92vw,520px);max-height:60vh;overflow:auto;background:#1D1B18;color:#ECE5D8;font:12px/1.7 monospace;padding:12px 14px;white-space:pre-wrap;word-break:break-all';
 d.textContent='页面地址：'+location.href+'\n成功：'+r.ok+' 张　失败/缺失：'+r.fail.length+' 张\n'+(r.ok===0?'\n⚠ 一张都没成功：请确认 images 文件夹与 index.html 在同一目录，且文件名与对照表一致。\n':'')+'\n失败的路径（缺哪张就补哪张）：\n'+r.fail.join('\n');
 document.body.appendChild(d)},4000)})();
+</script>
+<script>
+/* 全站背景：暗房光场与多级 Bloom。 */
+
+    (function () {
+      const MAX_DPR = 3.0;
+      const canvas = document.getElementById('portfolio-bg');
+      const gl = canvas.getContext('webgl2', {
+        alpha: false,
+        antialias: false,
+        depth: false,
+        stencil: false,
+        powerPreference: 'high-performance'
+      });
+      if (!gl) return;
+
+      const extFloat = gl.getExtension('EXT_color_buffer_float');
+      const extLinear = gl.getExtension('OES_texture_float_linear');
+      const internalFmt = extFloat ? gl.RGBA16F : gl.RGBA8;
+      const texType = extFloat ? gl.HALF_FLOAT : gl.UNSIGNED_BYTE;
+      const texFilter = (extFloat && !extLinear) ? gl.NEAREST : gl.LINEAR;
+      const maxTexSize = gl.getParameter(gl.MAX_TEXTURE_SIZE) || 4096;
+
+      const vs = `#version 300 es
+        in vec2 aPos;
+        out vec2 vUv;
+        void main() {
+          vUv = aPos * 0.5 + 0.5;
+          gl_Position = vec4(aPos, 0.0, 1.0);
+        }
+      `;
+
+      // v7_4：整文件重构版本：
+      // 1. DPR 上限提升至 3.0，含 GPU 纹理尺寸安全限制与高 DPR 亚像素/胶片颗粒尺度联动
+      // 2. HDR 强度进一步拉高：提升暖金/钢蓝高光能量、高光面纱峰值与多级 Bloom 光晕权重，同时保留暗房底色沉稳度
+      // 3. 延续流动速度降慢约 35% 与高光色彩质感增强的整体设计语言
+      const fs = `#version 300 es
+        precision highp float;
+        in vec2 vUv;
+        out vec4 fragColor;
+
+        uniform vec2 uRes;
+        uniform float uDpr;
+        uniform float uTime;
+
+        float hash21(vec2 p) {
+          p = fract(p * vec2(123.34, 456.21));
+          p += dot(p, p + 45.32);
+          return fract(p.x * p.y);
+        }
+
+        float vnoise(vec2 p) {
+          vec2 i = floor(p);
+          vec2 f = fract(p);
+          vec2 u = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
+          float a = hash21(i);
+          float b = hash21(i + vec2(1.0, 0.0));
+          float c = hash21(i + vec2(0.0, 1.0));
+          float d = hash21(i + vec2(1.0, 1.0));
+          return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+        }
+
+        float fbm(vec2 p) {
+          float v = 0.0;
+          float amp = 0.55;
+          mat2 rot = mat2(0.80, -0.60, 0.60, 0.80);
+          for (int i = 0; i < 4; i++) {
+            v += amp * vnoise(p);
+            p = rot * p * 2.03 + vec2(1.7, -2.3);
+            amp *= 0.5;
+          }
+          return v;
+        }
+
+        struct FlowSample {
+          float flow;
+          vec2 r;
+        };
+
+        FlowSample sampleField(vec2 p, float t) {
+          vec2 q = vec2(
+            fbm(p * 1.45 + vec2(t, -t * 0.7)),
+            fbm(p * 1.45 + vec2(-t * 0.6, t * 0.8) + vec2(5.2, 1.3))
+          );
+
+          vec2 r = vec2(
+            fbm(p * 1.85 + 2.2 * q + vec2(1.7, 9.2) + vec2(t * 0.5, 0.0)),
+            fbm(p * 1.85 + 2.2 * q + vec2(8.3, 2.8) + vec2(0.0, -t * 0.4))
+          );
+
+          FlowSample s;
+          s.flow = fbm(p * 1.35 + 2.4 * r);
+          s.r = r;
+          return s;
+        }
+
+        // 高光专属色彩与 HDR 质地增强：拉高高光层次与冷暖色度饱和度，暗部与中低亮度保持稳重
+        vec3 enrichHighlightColor(vec3 col, vec3 richTint, float hlMask) {
+          float lum = dot(col, vec3(0.2126, 0.7152, 0.0722));
+          vec3 chroma = col - vec3(lum);
+          vec3 boosted = vec3(lum) + chroma * (1.0 + hlMask * 0.38);
+          return mix(boosted, boosted * richTint, clamp(hlMask * 0.52, 0.0, 0.52));
+        }
+
+        void main() {
+          float aspect = uRes.x / max(uRes.y, 1.0);
+          vec2 p = vec2((vUv.x - 0.5) * aspect, vUv.y - 0.5);
+
+          // 流动速度较慢约 35%（0.045 * 0.65 = 0.02925）
+          float t = uTime * 0.02925;
+
+          float h = 0.011;
+          FlowSample c = sampleField(p, t);
+          float fx = (-sampleField(p + vec2(2.0 * h, 0.0), t).flow
+                    + 8.0 * sampleField(p + vec2(h, 0.0), t).flow
+                    - 8.0 * sampleField(p - vec2(h, 0.0), t).flow
+                    + sampleField(p - vec2(2.0 * h, 0.0), t).flow) / (12.0 * h);
+          float fy = (-sampleField(p + vec2(0.0, 2.0 * h), t).flow
+                    + 8.0 * sampleField(p + vec2(0.0, h), t).flow
+                    - 8.0 * sampleField(p - vec2(0.0, h), t).flow
+                    + sampleField(p - vec2(0.0, 2.0 * h), t).flow) / (12.0 * h);
+
+          float dprSlopeBoost = clamp(1.0 + (max(uDpr, 1.0) - 1.5) * 0.05, 1.0, 1.12);
+          vec3 N = normalize(vec3(-fx * 0.015 * dprSlopeBoost, -fy * 0.015 * dprSlopeBoost, 1.0));
+          vec3 V = vec3(0.0, 0.0, 1.0);
+
+          vec2 tangent2D = normalize(vec2(-fy, fx) + vec2(1e-5));
+          float sheenAxis = abs(dot(normalize(vec2(fx, fy) + vec2(1e-5)), tangent2D));
+          float silkSheen = pow(clamp(1.0 - sheenAxis * 0.45, 0.0, 1.0), 2.2) * (0.5 + 0.5 * c.flow);
+
+          vec3 L_warm = normalize(vec3(0.55, 0.40, 0.73));
+          float specWarm = pow(max(dot(N, normalize(L_warm + V)), 0.0), 14.0);
+
+          vec3 L_cool = normalize(vec3(-0.58, -0.38, 0.72));
+          float specCool = pow(max(dot(N, normalize(L_cool + V)), 0.0), 14.0);
+
+          vec3 baseDark = mix(vec3(0.0168, 0.0196, 0.0276), vec3(0.0362, 0.0328, 0.0298), vUv.y);
+
+          float warmSpot = exp(-length((p - vec2(0.28 * aspect, 0.16)) * vec2(1.15, 1.45)) * 2.15);
+          float coolSpot = exp(-length((p - vec2(-0.32 * aspect, -0.14)) * vec2(1.10, 1.30)) * 2.25);
+
+          float ridge = pow(clamp(c.flow, 0.0, 1.0), 2.35);
+          float highVeil = pow(clamp(c.r.x * 0.6 + c.r.y * 0.4, 0.0, 1.0), 3.2);
+
+          float warmHl = smoothstep(0.15, 0.78, warmSpot * (0.55 + 0.75 * highVeil) + specWarm * warmSpot * 0.70);
+          float coolHl = smoothstep(0.18, 0.82, coolSpot * (0.45 + 0.60 * specCool));
+
+          // 暖金与钢蓝高动态 HDR 光场强化
+          vec3 warmBase = vec3(0.96, 0.65, 0.32);
+          vec3 warmRich = mix(vec3(1.34, 0.78, 0.23), vec3(1.88, 1.28, 0.62), clamp(highVeil + specWarm * 0.42, 0.0, 1.0));
+          vec3 warmFinal = enrichHighlightColor(warmBase, warmRich / max(warmBase, vec3(0.001)), warmHl);
+
+          vec3 coolBase = vec3(0.24, 0.46, 0.84);
+          vec3 coolRich = mix(vec3(0.22, 0.56, 1.18), vec3(0.64, 0.98, 1.48), clamp(specCool * 0.88, 0.0, 1.0));
+          vec3 coolFinal = enrichHighlightColor(coolBase, coolRich / max(coolBase, vec3(0.001)), coolHl);
+
+          vec3 peakCol = mix(vec3(1.68, 1.26, 0.76), vec3(1.92, 1.24, 0.56), warmHl * 0.65);
+
+          vec3 hdr = baseDark;
+          hdr += warmFinal * (warmSpot * 0.69 + ridge * 0.44 + warmSpot * silkSheen * 0.06);
+          hdr += coolFinal * (coolSpot * 0.59 + (1.0 - ridge) * 0.18 + coolSpot * specCool * 0.17 + coolSpot * silkSheen * 0.045);
+          hdr += peakCol * (highVeil * warmSpot * 1.02 + warmSpot * specWarm * 0.26);
+
+          float mixZone = clamp(warmSpot * coolSpot * 18.0, 0.0, 1.0);
+          hdr = mix(hdr, hdr * vec3(1.04, 0.98, 1.06), mixZone * 0.48);
+
+          vec2 vigUv = vUv * (1.0 - vUv.yx);
+          float vig = pow(clamp(vigUv.x * vigUv.y * 16.0, 0.0, 1.0), 0.24);
+          hdr *= mix(0.47, 1.0, vig);
+
+          fragColor = vec4(max(hdr, vec3(0.0)), 1.0);
+        }
+      `;
+
+      const blurFS = `#version 300 es
+        precision highp float;
+        in vec2 vUv;
+        out vec4 fragColor;
+        uniform sampler2D uTex;
+        uniform vec2 uTexel;
+        uniform float uRadius;
+        uniform float uThresh;
+
+        void main() {
+          vec2 d = uTexel * uRadius;
+          vec3 c = texture(uTex, vUv).rgb * 4.0;
+          c += texture(uTex, vUv + vec2(-d.x, -d.y)).rgb * 2.0;
+          c += texture(uTex, vUv + vec2( d.x, -d.y)).rgb * 2.0;
+          c += texture(uTex, vUv + vec2(-d.x,  d.y)).rgb * 2.0;
+          c += texture(uTex, vUv + vec2( d.x,  d.y)).rgb * 2.0;
+          c += texture(uTex, vUv + vec2(-d.x * 2.0, 0.0)).rgb;
+          c += texture(uTex, vUv + vec2( d.x * 2.0, 0.0)).rgb;
+          c += texture(uTex, vUv + vec2(0.0, -d.y * 2.0)).rgb;
+          c += texture(uTex, vUv + vec2(0.0,  d.y * 2.0)).rgb;
+          c /= 16.0;
+
+          if (uThresh > 0.0) {
+            float br = max(c.r, max(c.g, c.b));
+            float m = clamp((br - uThresh) / 0.35, 0.0, 1.0);
+            c *= m;
+          }
+          fragColor = vec4(c, 1.0);
+        }
+      `;
+
+      // HDR 合成管线：拉高 HDR 增益与散射层次，保留高光色度质感与高 DPR 颗粒比例
+      const compFS = `#version 300 es
+        precision highp float;
+        in vec2 vUv;
+        out vec4 fragColor;
+        uniform sampler2D uScene;
+        uniform sampler2D uBloom1;
+        uniform sampler2D uBloom2;
+        uniform sampler2D uBloom3;
+        uniform float uDpr;
+        uniform float uTime;
+
+        vec3 acesHighHdr(vec3 x) {
+          vec3 hdrGain = x * 1.38;
+          return clamp((hdrGain * (2.51 * hdrGain + 0.03)) / (hdrGain * (2.43 * hdrGain + 0.59) + 0.14), 0.0, 1.0);
+        }
+
+        vec3 highlightRichGrade(vec3 col) {
+          float lum = dot(col, vec3(0.2126, 0.7152, 0.0722));
+          float hlWeight = smoothstep(0.20, 0.85, lum);
+
+          vec3 shadowCool = vec3(0.96, 0.99, 1.05);
+          vec3 highlightAmberGold = vec3(1.09, 0.975, 0.88);
+          vec3 graded = mix(col * shadowCool, col * highlightAmberGold, smoothstep(0.14, 0.82, lum));
+
+          float gLum = dot(graded, vec3(0.2126, 0.7152, 0.0722));
+          vec3 hlBoosted = mix(vec3(gLum), graded, 1.0 + hlWeight * 0.27);
+          return mix(graded, hlBoosted, hlWeight);
+        }
+
+        float triGrain(vec2 p) {
+          vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+          p3 += dot(p3, p3.yzx + 33.33);
+          float r1 = fract((p3.x + p3.y) * p3.z);
+          float r2 = fract((p3.y + p3.z) * p3.x + 0.37);
+          return (r1 + r2) - 1.0;
+        }
+
+        void main() {
+          vec3 hdr = texture(uScene, vUv).rgb;
+          vec3 b1 = texture(uBloom1, vUv).rgb;
+          vec3 b2 = texture(uBloom2, vUv).rgb;
+          vec3 b3 = texture(uBloom3, vUv).rgb;
+
+          float b1Lum = dot(b1, vec3(0.2126, 0.7152, 0.0722));
+          b1 = mix(vec3(b1Lum), b1, 1.22);
+
+          hdr += b1 * 0.38;
+          hdr += b2 * 0.30;
+          hdr += b3 * 0.20;
+
+          vec3 col = acesHighHdr(hdr);
+          col = highlightRichGrade(col);
+          col = pow(max(col, vec3(0.0)), vec3(1.0 / 2.15));
+
+          float grainStep = max(1.0, floor(uDpr * 0.5 + 0.5));
+          vec2 grainCoord = floor(gl_FragCoord.xy / grainStep);
+          float grain = triGrain(grainCoord + fract(uTime * 24.0) * 131.0);
+          col += grain * 0.011;
+
+          fragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+        }
+      `;
+
+      function compile(type, src) {
+        const s = gl.createShader(type);
+        gl.shaderSource(s, src);
+        gl.compileShader(s);
+        return s;
+      }
+      function program(vsrc, fsrc) {
+        const p = gl.createProgram();
+        gl.attachShader(p, compile(gl.VERTEX_SHADER, vsrc));
+        gl.attachShader(p, compile(gl.FRAGMENT_SHADER, fsrc));
+        gl.linkProgram(p);
+        return p;
+      }
+
+      const pMain = program(vs, fs);
+      const pBlur = program(vs, blurFS);
+      const pComp = program(vs, compFS);
+
+      const vbo = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+
+      function bindQuad(pr) {
+        const loc = gl.getAttribLocation(pr, 'aPos');
+        gl.enableVertexAttribArray(loc);
+        gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      }
+
+      let currentDpr = 1.0;
+      let sceneFBO = null, sceneTex = null;
+      let b1FBO = null, b1Tex = null, b1Size = [2, 2];
+      let b2FBO = null, b2Tex = null, b2Size = [2, 2];
+      let b3FBO = null, b3Tex = null, b3Size = [2, 2];
+
+      function makeRT(w, h) {
+        const tex = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.texImage2D(gl.TEXTURE_2D, 0, internalFmt, w, h, 0, gl.RGBA, texType, null);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, texFilter);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, texFilter);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        const fbo = gl.createFramebuffer();
+        gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+        gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+        return { fbo, tex };
+      }
+
+      function computeClampedSize(cssW, cssH, dprVal) {
+        let w = Math.max(2, Math.round(cssW * dprVal));
+        let h = Math.max(2, Math.round(cssH * dprVal));
+        const limit = Math.min(maxTexSize, 8192);
+        const scale = Math.min(1.0, limit / Math.max(w, h, 1));
+        if (scale < 1.0) {
+          w = Math.max(2, Math.round(w * scale));
+          h = Math.max(2, Math.round(h * scale));
+        }
+        return [w, h];
+      }
+
+      function resize() {
+        currentDpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
+        const [w, h] = computeClampedSize(window.innerWidth, window.innerHeight, currentDpr);
+        canvas.width = w;
+        canvas.height = h;
+
+        if (sceneTex) gl.deleteTexture(sceneTex);
+        if (sceneFBO) gl.deleteFramebuffer(sceneFBO);
+        if (b1Tex) gl.deleteTexture(b1Tex);
+        if (b1FBO) gl.deleteFramebuffer(b1FBO);
+        if (b2Tex) gl.deleteTexture(b2Tex);
+        if (b2FBO) gl.deleteFramebuffer(b2FBO);
+        if (b3Tex) gl.deleteTexture(b3Tex);
+        if (b3FBO) gl.deleteFramebuffer(b3FBO);
+
+        const s = makeRT(w, h);
+        sceneFBO = s.fbo; sceneTex = s.tex;
+
+        b1Size = [Math.max(2, w >> 1), Math.max(2, h >> 1)];
+        const m1 = makeRT(b1Size[0], b1Size[1]);
+        b1FBO = m1.fbo; b1Tex = m1.tex;
+
+        b2Size = [Math.max(2, w >> 2), Math.max(2, h >> 2)];
+        const m2 = makeRT(b2Size[0], b2Size[1]);
+        b2FBO = m2.fbo; b2Tex = m2.tex;
+
+        b3Size = [Math.max(2, w >> 3), Math.max(2, h >> 3)];
+        const m3 = makeRT(b3Size[0], b3Size[1]);
+        b3FBO = m3.fbo; b3Tex = m3.tex;
+      }
+
+      const start = performance.now();
+      function loop(now) {
+        const t = (now - start) * 0.001;
+
+        gl.bindFramebuffer(gl.FRAMEBUFFER, sceneFBO);
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        gl.useProgram(pMain);
+        bindQuad(pMain);
+        gl.uniform2f(gl.getUniformLocation(pMain, 'uRes'), canvas.width, canvas.height);
+        gl.uniform1f(gl.getUniformLocation(pMain, 'uDpr'), currentDpr);
+        gl.uniform1f(gl.getUniformLocation(pMain, 'uTime'), t);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+
+        gl.useProgram(pBlur);
+        bindQuad(pBlur);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, b1FBO);
+        gl.viewport(0, 0, b1Size[0], b1Size[1]);
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, sceneTex);
+        gl.uniform1i(gl.getUniformLocation(pBlur, 'uTex'), 0);
+        gl.uniform2f(gl.getUniformLocation(pBlur, 'uTexel'), 1.0 / canvas.width, 1.0 / canvas.height);
+        gl.uniform1f(gl.getUniformLocation(pBlur, 'uRadius'), 1.6);
+        gl.uniform1f(gl.getUniformLocation(pBlur, 'uThresh'), 0.42);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+
+        gl.bindFramebuffer(gl.FRAMEBUFFER, b2FBO);
+        gl.viewport(0, 0, b2Size[0], b2Size[1]);
+        gl.bindTexture(gl.TEXTURE_2D, b1Tex);
+        gl.uniform1i(gl.getUniformLocation(pBlur, 'uTex'), 0);
+        gl.uniform2f(gl.getUniformLocation(pBlur, 'uTexel'), 1.0 / b1Size[0], 1.0 / b1Size[1]);
+        gl.uniform1f(gl.getUniformLocation(pBlur, 'uRadius'), 2.2);
+        gl.uniform1f(gl.getUniformLocation(pBlur, 'uThresh'), 0.0);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+
+        gl.bindFramebuffer(gl.FRAMEBUFFER, b3FBO);
+        gl.viewport(0, 0, b3Size[0], b3Size[1]);
+        gl.bindTexture(gl.TEXTURE_2D, b2Tex);
+        gl.uniform1i(gl.getUniformLocation(pBlur, 'uTex'), 0);
+        gl.uniform2f(gl.getUniformLocation(pBlur, 'uTexel'), 1.0 / b2Size[0], 1.0 / b2Size[1]);
+        gl.uniform1f(gl.getUniformLocation(pBlur, 'uRadius'), 2.6);
+        gl.uniform1f(gl.getUniformLocation(pBlur, 'uThresh'), 0.0);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        gl.useProgram(pComp);
+        bindQuad(pComp);
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, sceneTex);
+        gl.uniform1i(gl.getUniformLocation(pComp, 'uScene'), 0);
+        gl.activeTexture(gl.TEXTURE1);
+        gl.bindTexture(gl.TEXTURE_2D, b1Tex);
+        gl.uniform1i(gl.getUniformLocation(pComp, 'uBloom1'), 1);
+        gl.activeTexture(gl.TEXTURE2);
+        gl.bindTexture(gl.TEXTURE_2D, b2Tex);
+        gl.uniform1i(gl.getUniformLocation(pComp, 'uBloom2'), 2);
+        gl.activeTexture(gl.TEXTURE3);
+        gl.bindTexture(gl.TEXTURE_2D, b3Tex);
+        gl.uniform1i(gl.getUniformLocation(pComp, 'uBloom3'), 3);
+        gl.uniform1f(gl.getUniformLocation(pComp, 'uDpr'), currentDpr);
+        gl.uniform1f(gl.getUniformLocation(pComp, 'uTime'), t);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+
+        requestAnimationFrame(loop);
+      }
+
+      resize();
+      window.addEventListener('resize', resize);
+      requestAnimationFrame(loop);
+    })();
+  
+</script>
+<script>
+/* 古建 HDR：移入纪录片版块，保留 DPR-3、高动态光照与形制细节。 */
+
+    (() => {
+      const MAX_DPR = 3.0;
+      const HDR_EXPOSURE = 1.46;
+      const HDR_RIM_GAIN = 1.42;
+      const HDR_STREAM_GAIN = 1.48;
+      const HDR_GLOW_GAIN = 1.38;
+
+      const section = document.getElementById('documentary');
+      const canvas = document.getElementById('architecture-gl-canvas');
+      const gl = canvas.getContext('webgl', { alpha: false, antialias: false });
+      if (!gl) return;
+
+      const vSrc = `
+        attribute vec2 aPos;
+        void main() {
+          gl_Position = vec4(aPos, 0.0, 1.0);
+        }
+      `;
+
+      const fSrc = `
+        precision highp float;
+        uniform vec2 uResolution;
+        uniform float uTime;
+        uniform float uScrollX;
+        uniform float uDpr;
+        uniform float uHdrExposure;
+        uniform float uHdrRimGain;
+        uniform float uHdrStreamGain;
+        uniform float uHdrGlowGain;
+
+        float hash11(float p) {
+          p = fract(p * 0.1031);
+          p *= p + 33.33;
+          p *= p + p;
+          return fract(p);
+        }
+
+        float easeOutCubic(float x) {
+          float c = clamp(x, 0.0, 1.0);
+          return 1.0 - pow(1.0 - c, 3.0);
+        }
+
+        float easeInOutQuint(float x) {
+          float c = clamp(x, 0.0, 1.0);
+          return c < 0.5
+            ? 16.0 * c * c * c * c * c
+            : 1.0 - pow(-2.0 * c + 2.0, 5.0) / 2.0;
+        }
+
+        // 工业级平滑缓出曲线（C2 连续零加速度突变，用于 2.0s 熄灭渐灭）
+        float industrialFadeOut(float u) {
+          float x = clamp(u, 0.0, 1.0);
+          float inv = 1.0 - x;
+          float inv3 = inv * inv * inv;
+          return inv3 * inv * (1.0 + 4.0 * x + 10.0 * x * x);
+        }
+
+        // --- 基础 SDF 算子 ---
+        float sdBox(vec2 p, vec2 center, vec2 halfSize) {
+          vec2 q = abs(p - center) - halfSize;
+          return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0);
+        }
+
+        float sdSegment(vec2 p, vec2 a, vec2 b, float r) {
+          vec2 pa = p - a;
+          vec2 ba = b - a;
+          float h = clamp(dot(pa, ba) / max(dot(ba, ba), 0.00001), 0.0, 1.0);
+          return length(pa - ba * h) - r;
+        }
+
+        // 反宇飞檐下缘曲线：中部微凹、翼角向上优雅反翘
+        float eaveCurveY(float dx, float halfSpan, float liftCorner, float sagMid, float archMid) {
+          float u = clamp(dx / max(halfSpan, 0.0001), -1.0, 1.0);
+          float au = abs(u);
+          float sag = (1.0 - pow(au, 2.2)) * sagMid;
+          float crown = exp(-u * u * 18.0) * archMid;
+          float lift = pow(max(0.0, (au - 0.45) / 0.55), 2.05) * liftCorner;
+          return sag - crown - lift;
+        }
+
+        // 立体反宇屋顶坡面剪影 SDF
+        float sdCurvedRoof(
+          vec2 p,
+          float cx,
+          float yEaveBase,
+          float halfSpan,
+          float roofH,
+          float liftCorner,
+          float sagMid,
+          float archMid
+        ) {
+          float dx = p.x - cx;
+          if (abs(dx) > halfSpan * 1.18) {
+            return abs(dx) - halfSpan;
+          }
+          float yBot = yEaveBase + eaveCurveY(dx, halfSpan, liftCorner, sagMid, archMid);
+          float au = clamp(abs(dx) / max(halfSpan, 0.0001), 0.0, 1.0);
+          float ridgeLift = mix(roofH, roofH * 0.22, pow(au, 1.3));
+          float yTop = yBot - ridgeLift;
+
+          float overTop = yTop - p.y;
+          float belowBot = p.y - yBot;
+          float sideDist = abs(dx) - halfSpan;
+          return max(sideDist, max(overTop, belowBot));
+        }
+
+        // --- 八类古建形制组合器（亭、台、楼、阁、塔、殿、坊、廊） ---
+        vec2 evalArchetype(vec2 p, float cx, float groundY, float s, int archType, float r1, float r2, float r3, float r4) {
+          float d = 10.0;
+          float topY = groundY - 0.10 * s;
+
+          if (archType == 0) {
+            float w = (0.14 + r1 * 0.03) * s;
+            float plinthH = (0.010 + r2 * 0.004) * s;
+            float postH = (0.064 + r3 * 0.018) * s;
+            float eaveY = groundY - plinthH - postH;
+            topY = eaveY - 0.056 * s;
+
+            float dStep = sdBox(p, vec2(cx, groundY - plinthH * 0.5), vec2(w * 0.68, plinthH * 0.5));
+            float dPostL = sdSegment(p, vec2(cx - w * 0.34, groundY - plinthH), vec2(cx - w * 0.30, eaveY), 0.0022 * s);
+            float dPostR = sdSegment(p, vec2(cx + w * 0.34, groundY - plinthH), vec2(cx + w * 0.30, eaveY), 0.0022 * s);
+            float dRoof = sdCurvedRoof(p, cx, eaveY, w * 0.76, 0.034 * s, (0.026 + r4 * 0.007) * s, 0.005 * s, 0.004 * s);
+            float dSpireL = sdSegment(p, vec2(cx, eaveY - 0.044 * s), vec2(cx - w * 0.32, eaveY - 0.016 * s), 0.0014 * s);
+            float dSpireR = sdSegment(p, vec2(cx, eaveY - 0.044 * s), vec2(cx + w * 0.32, eaveY - 0.016 * s), 0.0014 * s);
+            float dFinial = sdSegment(p, vec2(cx, eaveY - 0.044 * s), vec2(cx, topY), 0.0012 * s);
+
+            d = min(dStep, min(dPostL, min(dPostR, min(dRoof, min(dSpireL, min(dSpireR, dFinial))))));
+          } else if (archType == 1) {
+            float w = (0.30 + r1 * 0.05) * s;
+            float tier1H = (0.026 + r2 * 0.008) * s;
+            float tier2H = (0.022 + r3 * 0.007) * s;
+            float hallH = (0.044 + r4 * 0.012) * s;
+
+            float yTier1Top = groundY - tier1H;
+            float yTier2Top = yTier1Top - tier2H;
+            float eaveY = yTier2Top - hallH;
+            topY = eaveY - 0.028 * s;
+
+            float dTier1 = sdBox(p, vec2(cx, groundY - tier1H * 0.5), vec2(w * 0.62, tier1H * 0.5));
+            float dTier2 = sdBox(p, vec2(cx, yTier1Top - tier2H * 0.5), vec2(w * 0.50, tier2H * 0.5));
+            float dHall = sdBox(p, vec2(cx, yTier2Top - hallH * 0.5), vec2(w * 0.30, hallH * 0.5));
+            float dRoof = sdCurvedRoof(p, cx, eaveY, w * 0.40, 0.028 * s, 0.015 * s, 0.005 * s, 0.002 * s);
+
+            d = min(dTier1, min(dTier2, min(dHall, dRoof)));
+          } else if (archType == 2) {
+            float w = (0.23 + r1 * 0.04) * s;
+            float plinthH = 0.015 * s;
+            float f1H = (0.048 + r2 * 0.010) * s;
+            float f2H = (0.044 + r3 * 0.010) * s;
+            float f3H = (0.040 + r4 * 0.010) * s;
+
+            float y0 = groundY - plinthH;
+            float y1 = y0 - f1H;
+            float y2 = y1 - f2H;
+            float y3 = y2 - f3H;
+            topY = y3 - 0.032 * s;
+
+            float dBase = sdBox(p, vec2(cx, groundY - plinthH * 0.5), vec2(w * 0.54, plinthH * 0.5));
+            float dB1 = sdBox(p, vec2(cx, y0 - f1H * 0.5), vec2(w * 0.42, f1H * 0.5));
+            float dB2 = sdBox(p, vec2(cx, y1 - f2H * 0.5), vec2(w * 0.33, f2H * 0.5));
+            float dB3 = sdBox(p, vec2(cx, y2 - f3H * 0.5), vec2(w * 0.25, f3H * 0.5));
+
+            float dE1 = sdCurvedRoof(p, cx, y1, w * 0.50, 0.016 * s, 0.016 * s, 0.005 * s, 0.002 * s);
+            float dE2 = sdCurvedRoof(p, cx, y2, w * 0.41, 0.016 * s, 0.018 * s, 0.005 * s, 0.002 * s);
+            float dE3 = sdCurvedRoof(p, cx, y3, w * 0.34, 0.032 * s, 0.022 * s, 0.006 * s, 0.003 * s);
+
+            d = min(dBase, min(dB1, min(dB2, min(dB3, min(dE1, min(dE2, dE3))))));
+          } else if (archType == 3) {
+            float w = (0.28 + r1 * 0.05) * s;
+            float plinthH = (0.024 + r2 * 0.008) * s;
+            float hallH = (0.076 + r3 * 0.018) * s;
+            float baseTop = groundY - plinthH;
+            float eave1Y = baseTop - hallH;
+            float eave2Y = eave1Y - 0.038 * s;
+            topY = eave2Y - 0.036 * s;
+
+            float dPlinth = sdBox(p, vec2(cx, groundY - plinthH * 0.5), vec2(w * 0.52, plinthH * 0.5));
+            float dHall = sdBox(p, vec2(cx, baseTop - hallH * 0.5), vec2(w * 0.34, hallH * 0.5));
+            float dUpper = sdBox(p, vec2(cx, eave1Y - 0.019 * s), vec2(w * 0.22, 0.019 * s));
+            float dR1 = sdCurvedRoof(p, cx, eave1Y, w * 0.56, 0.030 * s, (0.024 + r4 * 0.006) * s, 0.007 * s, 0.003 * s);
+            float dR2 = sdCurvedRoof(p, cx, eave2Y, w * 0.40, 0.036 * s, 0.026 * s, 0.006 * s, 0.004 * s);
+
+            d = min(dPlinth, min(dHall, min(dUpper, min(dR1, dR2))));
+          } else if (archType == 4) {
+            float w = (0.16 + r1 * 0.03) * s;
+            float plinthH = 0.014 * s;
+            float tierH = (0.034 + r2 * 0.006) * s;
+            float curY = groundY - plinthH;
+
+            d = sdBox(p, vec2(cx, groundY - plinthH * 0.5), vec2(w * 0.58, plinthH * 0.5));
+
+            for (int lvl = 0; lvl < 5; lvl++) {
+              float fl = float(lvl);
+              float shrink = pow(0.82, fl);
+              float nextY = curY - tierH * (0.86 + 0.14 * shrink);
+              float dBody = sdBox(p, vec2(cx, (curY + nextY) * 0.5), vec2(w * 0.34 * shrink, abs(curY - nextY) * 0.5));
+              float dEave = sdCurvedRoof(p, cx, nextY, w * 0.48 * shrink, 0.015 * s * shrink, 0.012 * s * shrink, 0.004 * s * shrink, 0.002 * s);
+              d = min(d, min(dBody, dEave));
+              curY = nextY - 0.010 * s * shrink;
+            }
+
+            float spireTop = curY - 0.042 * s;
+            float dMast = sdSegment(p, vec2(cx, curY), vec2(cx, spireTop), 0.0014 * s);
+            float dRing1 = sdSegment(p, vec2(cx - 0.012 * s, curY - 0.012 * s), vec2(cx + 0.012 * s, curY - 0.012 * s), 0.0014 * s);
+            float dRing2 = sdSegment(p, vec2(cx - 0.008 * s, curY - 0.022 * s), vec2(cx + 0.008 * s, curY - 0.022 * s), 0.0014 * s);
+            d = min(d, min(dMast, min(dRing1, dRing2)));
+            topY = spireTop;
+          } else if (archType == 5) {
+            float w = (0.38 + r1 * 0.07) * s;
+            float plinthH = 0.018 * s;
+            float hallH = (0.066 + r2 * 0.016) * s;
+            float baseTop = groundY - plinthH;
+            float eave1Y = baseTop - hallH;
+            float eave2Y = eave1Y - 0.040 * s;
+            topY = eave2Y - 0.036 * s;
+
+            float dPlinth = sdBox(p, vec2(cx, groundY - plinthH * 0.5), vec2(w * 0.55, plinthH * 0.5));
+            float dHall = sdBox(p, vec2(cx, baseTop - hallH * 0.5), vec2(w * 0.38, hallH * 0.5));
+            float dUpper = sdBox(p, vec2(cx, eave1Y - 0.020 * s), vec2(w * 0.25, 0.020 * s));
+            float dR1 = sdCurvedRoof(p, cx, eave1Y, w * 0.57, 0.034 * s, (0.020 + r3 * 0.006) * s, 0.008 * s, 0.003 * s);
+            float dR2 = sdCurvedRoof(p, cx, eave2Y, w * 0.42, 0.038 * s, (0.022 + r4 * 0.006) * s, 0.007 * s, 0.004 * s);
+
+            d = min(dPlinth, min(dHall, min(dUpper, min(dR1, dR2))));
+          } else if (archType == 6) {
+            float w = (0.27 + r1 * 0.05) * s;
+            float plinthH = 0.010 * s;
+            float sideH = (0.062 + r2 * 0.012) * s;
+            float mainH = (0.096 + r3 * 0.016) * s;
+            float sideEaveY = groundY - plinthH - sideH;
+            float mainEaveY = groundY - plinthH - mainH;
+            topY = mainEaveY - 0.032 * s;
+
+            float dBase = sdBox(p, vec2(cx, groundY - plinthH * 0.5), vec2(w * 0.52, plinthH * 0.5));
+            float x1 = cx - w * 0.40;
+            float x2 = cx - w * 0.16;
+            float x3 = cx + w * 0.16;
+            float x4 = cx + w * 0.40;
+            float cw = 0.0038 * s;
+
+            float dP1 = sdBox(p, vec2(x1, (groundY + sideEaveY) * 0.5), vec2(cw, (groundY - sideEaveY) * 0.5));
+            float dP2 = sdBox(p, vec2(x2, (groundY + mainEaveY) * 0.5), vec2(cw, (groundY - mainEaveY) * 0.5));
+            float dP3 = sdBox(p, vec2(x3, (groundY + mainEaveY) * 0.5), vec2(cw, (groundY - mainEaveY) * 0.5));
+            float dP4 = sdBox(p, vec2(x4, (groundY + sideEaveY) * 0.5), vec2(cw, (groundY - sideEaveY) * 0.5));
+
+            float dSideL = sdCurvedRoof(p, (x1 + x2) * 0.5, sideEaveY, w * 0.17, 0.020 * s, 0.015 * s, 0.004 * s, 0.002 * s);
+            float dSideR = sdCurvedRoof(p, (x3 + x4) * 0.5, sideEaveY, w * 0.17, 0.020 * s, 0.015 * s, 0.004 * s, 0.002 * s);
+            float dMain = sdCurvedRoof(p, cx, mainEaveY, w * 0.24, 0.032 * s, (0.022 + r4 * 0.006) * s, 0.006 * s, 0.003 * s);
+
+            d = min(dBase, min(dP1, min(dP2, min(dP3, min(dP4, min(dSideL, min(dSideR, dMain)))))));
+          } else {
+            float w = (0.32 + r1 * 0.06) * s;
+            float plinthH = 0.009 * s;
+            float colH = (0.038 + r2 * 0.008) * s;
+            float eaveY = groundY - plinthH - colH;
+            topY = eaveY - 0.020 * s;
+
+            float dBase = sdBox(p, vec2(cx, groundY - plinthH * 0.5), vec2(w * 0.52, plinthH * 0.5));
+            float dBeam = sdBox(p, vec2(cx, eaveY + 0.003 * s), vec2(w * 0.48, 0.003 * s));
+            float dRoof = sdCurvedRoof(p, cx, eaveY, w * 0.52, 0.018 * s, 0.011 * s, 0.004 * s, 0.002 * s);
+
+            float dPosts = 10.0;
+            for (int i = 0; i < 5; i++) {
+              float t = float(i) / 4.0;
+              float px = cx - w * 0.42 + t * (w * 0.84);
+              float dOne = sdBox(p, vec2(px, (groundY + eaveY) * 0.5), vec2(0.0024 * s, colH * 0.5));
+              dPosts = min(dPosts, dOne);
+            }
+
+            d = min(dBase, min(dBeam, min(dRoof, dPosts)));
+          }
+
+          return vec2(d, topY);
+        }
+
+        // 高 DPR 亚像素抗锯齿宽度随 uDpr 精细收敛
+        vec2 evalDepthLayer(vec2 uv, float depthIdx, float aspect) {
+          float parallax = depthIdx == 0.0 ? 0.22 : (depthIdx == 1.0 ? 0.65 : 1.18);
+          float scale = depthIdx == 0.0 ? 0.72 : (depthIdx == 1.0 ? 1.02 : 1.32);
+          float groundY = depthIdx == 0.0 ? 0.76 : (depthIdx == 1.0 ? 0.80 : 0.86);
+
+          float worldX = uv.x * aspect + uScrollX * parallax;
+          float cellW = 0.42 * scale;
+          float baseId = floor(worldX / cellW);
+
+          float bestD = 10.0;
+          float bestTopY = groundY;
+          float bestSeed = 0.0;
+
+          for (int k = -1; k <= 1; k++) {
+            float id = baseId + float(k);
+            float r1 = hash11(id * 17.3 + depthIdx * 11.1 + 2.1);
+            float r2 = hash11(id * 31.7 + depthIdx * 19.3 + 5.9);
+            float r3 = hash11(id * 47.1 + depthIdx * 29.7 + 9.4);
+            float r4 = hash11(id * 61.9 + depthIdx * 37.9 + 1.7);
+
+            float rawType = mod(floor(abs(id) * 3.0 + floor(r1 * 8.0) + depthIdx * 2.0), 8.0);
+            int archType = int(rawType);
+
+            float jitter = (r2 - 0.5) * 0.09 * scale;
+            float cx = (id + 0.5) * cellW + jitter;
+
+            vec2 res = evalArchetype(vec2(worldX, uv.y), cx, groundY, scale, archType, r1, r2, r3, r4);
+            if (res.x < bestD) {
+              bestD = res.x;
+              bestTopY = res.y;
+              bestSeed = r3;
+            }
+          }
+
+          float aaWidth = (0.0022 * scale) / mix(1.0, max(1.0, uDpr), 0.35);
+          float silMask = 1.0 - smoothstep(-aaWidth * 0.75, aaWidth * 1.05, bestD);
+          float edgeMask = 1.0 - smoothstep(0.0, aaWidth * 1.65, abs(bestD));
+          float topBias = smoothstep(0.04 * scale, -0.05 * scale, uv.y - bestTopY);
+          float rim = edgeMask * (0.44 + 0.58 * topBias) * (0.76 + 0.26 * bestSeed);
+
+          return vec2(silMask, rim);
+        }
+
+        // 三根琥珀纯金线：景深建筑现身后 2.0s 施工业级 quintic 缓出渐灭直至完全熄灭
+        float goldLightStream(vec2 uv, float aspect, float idx, float t, float extinctionFactor) {
+          if (extinctionFactor <= 0.00001) {
+            return 0.0;
+          }
+
+          float phase = idx * 1.35;
+          float baseY = idx == 0.0 ? 0.45 : (idx == 1.0 ? 0.58 : 0.72);
+          float amp = idx == 0.0 ? 0.036 : (idx == 1.0 ? 0.022 : 0.012);
+
+          float xCoord = uv.x * aspect + uScrollX * (0.55 + idx * 0.16);
+          float wave = sin(xCoord * 4.4 - t * 0.55 + phase) * amp;
+
+          float startDelay = idx * 0.08;
+          float localT = max(0.0, t - startDelay);
+          float leadX = mix(-0.08, 1.45, easeOutCubic(min(1.0, localT / 0.85))) + localT * 0.06;
+
+          float spanCycle = 1.75;
+          float prog = fract((uv.x + uScrollX * 0.16 + idx * 0.24) / spanCycle);
+          float headFade = smoothstep(1.0, 0.80, prog);
+          float tailFade = smoothstep(0.0, 0.14, prog);
+          float env = headFade * tailFade;
+
+          float growthMask = smoothstep(leadX + 0.10, leadX - 0.10, uv.x);
+          float fadeIn = easeOutCubic(min(1.0, localT / 0.28));
+
+          float distY = abs(uv.y - (baseY + wave));
+          float core = exp(-pow(distY / 0.00145, 2.0)) * 1.32;
+          float halo = exp(-pow(distY / 0.0135, 2.0)) * 0.42;
+          return (core + halo) * env * growthMask * fadeIn * extinctionFactor * (0.82 + 0.12 * idx) * uHdrStreamGain;
+        }
+
+        void main() {
+          vec2 res = max(uResolution, vec2(1.0));
+          float aspect = res.x / res.y;
+          vec2 uv = gl_FragCoord.xy / res;
+          uv.y = 1.0 - uv.y;
+
+          float t = uTime;
+
+          // 景深建筑显现进度（t=0.55 起渐显，至 t=3.95 完成显现）
+          float silReveal = easeInOutQuint((t - 0.55) / 3.4);
+          float rimReveal = easeInOutQuint((t - 1.15) / 3.6);
+          float waveFrontX = mix(-0.20, 1.35, easeInOutQuint((t - 0.35) / 4.2));
+          float spatialMask = smoothstep(waveFrontX + 0.30, waveFrontX - 0.24, uv.x);
+
+          // 建筑现身后用整整 2.0 秒施工业级渐灭（t: 3.95s -> 5.95s）
+          float archEmergence = clamp(silReveal * mix(0.22, 1.0, spatialMask), 0.0, 1.0);
+          float fadeStartTime = t >= 3.95 ? 3.95 : mix(3.95, 5.20, 1.0 - archEmergence);
+          float fadeProgress = clamp((t - fadeStartTime) / 2.0, 0.0, 1.0);
+          float streamExtinction = t >= 3.95 ? industrialFadeOut(fadeProgress) : 1.0;
+
+          // 1. 绝对纯净的深黑底色与平滑静态暖琥珀光散射
+          vec3 col = vec3(0.008, 0.009, 0.013);
+          float softCenterGlow = exp(-pow(length((uv - vec2(0.56, 0.54)) * vec2(0.95, 1.35)), 2.0) * 1.45);
+          float softHorizonGlow = exp(-pow((uv.y - 0.78) * 6.5, 2.0));
+          float glowEnv = easeOutCubic(t / 1.4);
+          col += vec3(1.05, 0.56, 0.10) * (softCenterGlow * 0.12 + softHorizonGlow * 0.09) * glowEnv * uHdrGlowGain;
+
+          // 2. 远景多形制剪影与 HDR 轮廓辉光
+          vec2 farLayer = evalDepthLayer(uv, 0.0, aspect);
+          float farEff = silReveal * mix(0.18, 1.0, spatialMask);
+          vec3 farSilCol = mix(vec3(0.020, 0.014, 0.008), vec3(0.14, 0.082, 0.018), 0.22);
+          col = mix(col, farSilCol, farLayer.x * 0.74 * farEff);
+          col += vec3(1.25, 0.80, 0.22) * farLayer.y * 0.32 * uHdrRimGain * rimReveal * mix(0.15, 1.0, spatialMask);
+
+          // 3. 中景主剪影层与高动态金边
+          vec2 midLayer = evalDepthLayer(uv, 1.0, aspect);
+          float midEff = silReveal * mix(0.15, 1.0, spatialMask);
+          vec3 midSilCol = vec3(0.011, 0.008, 0.006);
+          col = mix(col, midSilCol, midLayer.x * 0.92 * midEff);
+          col += vec3(1.38, 0.94, 0.28) * midLayer.y * 0.98 * uHdrRimGain * rimReveal * mix(0.15, 1.0, spatialMask);
+
+          // 4. 三根琥珀纯金线（建筑现身后 2.0s 工业级渐灭至完全熄灭）
+          float s0 = goldLightStream(uv, aspect, 0.0, t, streamExtinction);
+          float s1 = goldLightStream(uv, aspect, 1.0, t, streamExtinction);
+          float s2 = goldLightStream(uv, aspect, 2.0, t, streamExtinction);
+          float streams = s0 + s1 + s2;
+          col += vec3(1.36, 0.90, 0.24) * streams * 0.92;
+          col += vec3(1.55, 1.32, 0.88) * pow(clamp(streams, 0.0, 1.6), 2.05) * 0.56 * streamExtinction;
+
+          // 5. 近景虚化剪影渐显
+          vec2 nearLayer = evalDepthLayer(uv, 2.0, aspect);
+          float nearEff = silReveal * mix(0.12, 1.0, spatialMask);
+          col = mix(col, vec3(0.006, 0.005, 0.004), nearLayer.x * 0.36 * nearEff);
+          col += vec3(1.22, 0.78, 0.20) * nearLayer.y * 0.20 * uHdrRimGain * rimReveal * mix(0.12, 1.0, spatialMask);
+
+          // 6. 平滑暗角与 HDR 曝光 + ACES 曲线色调映射
+          vec2 q = uv * 2.0 - 1.0;
+          float vig = clamp(1.0 - dot(q * vec2(0.72, 0.88), q * vec2(0.72, 0.88)) * 0.56, 0.14, 1.0);
+          col *= vig;
+
+          col *= uHdrExposure;
+          col = (col * (2.51 * col + 0.03)) / (col * (2.43 * col + 0.59) + 0.14);
+          col = clamp(col, 0.0, 1.0);
+
+          gl_FragColor = vec4(col, 1.0);
+        }
+      `;
+
+      function compile(type, src) {
+        const s = gl.createShader(type);
+        gl.shaderSource(s, src);
+        gl.compileShader(s);
+        return s;
+      }
+
+      const prog = gl.createProgram();
+      gl.attachShader(prog, compile(gl.VERTEX_SHADER, vSrc));
+      gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fSrc));
+      gl.linkProgram(prog);
+      gl.useProgram(prog);
+
+      const buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+
+      const aPos = gl.getAttribLocation(prog, 'aPos');
+      gl.enableVertexAttribArray(aPos);
+      gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+
+      const uResolution = gl.getUniformLocation(prog, 'uResolution');
+      const uTime = gl.getUniformLocation(prog, 'uTime');
+      const uScrollX = gl.getUniformLocation(prog, 'uScrollX');
+      const uDpr = gl.getUniformLocation(prog, 'uDpr');
+      const uHdrExposure = gl.getUniformLocation(prog, 'uHdrExposure');
+      const uHdrRimGain = gl.getUniformLocation(prog, 'uHdrRimGain');
+      const uHdrStreamGain = gl.getUniformLocation(prog, 'uHdrStreamGain');
+      const uHdrGlowGain = gl.getUniformLocation(prog, 'uHdrGlowGain');
+
+      let width = 0;
+      let height = 0;
+      let dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
+        const rect = section.getBoundingClientRect();
+        width = Math.max(1, rect.width);
+        height = Math.max(1, rect.height);
+        canvas.width = Math.max(1, Math.round(width * dpr));
+        canvas.height = Math.max(1, Math.round(height * dpr));
+        gl.viewport(0, 0, canvas.width, canvas.height);
+      }
+
+      const cam = {
+        scrollX: 0,
+        baseSpeed: 0.06,
+        wheelBoost: 0,
+        dragging: false,
+        lastX: 0,
+        velX: 0
+      };
+
+      canvas.addEventListener('pointerdown', (e) => {
+        cam.dragging = true;
+        if (canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId);
+        cam.lastX = e.clientX;
+        cam.velX = 0;
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (cam.dragging) {
+          const dx = e.clientX - cam.lastX;
+          cam.lastX = e.clientX;
+          const normDelta = (-dx / Math.max(1, width)) * 1.4;
+          cam.scrollX += normDelta;
+          cam.velX = normDelta * 14;
+        }
+      }, { passive: true });
+
+      window.addEventListener('pointerup', () => {
+        cam.dragging = false;
+      });
+
+      canvas.addEventListener('wheel', (e) => {
+        cam.wheelBoost = Math.max(-0.08, Math.min(0.16, cam.wheelBoost + e.deltaY * 0.00012));
+      }, { passive: true });
+
+      window.addEventListener('resize', resize);
+      if ('ResizeObserver' in window) new ResizeObserver(resize).observe(section);
+
+      let last = performance.now();
+      let elapsed = 0;
+
+      let frameId = 0;
+      let active = false;
+      function frame(now) {
+        if (!active) return;
+        frameId = requestAnimationFrame(frame);
+        const dt = Math.min((now - last) / 1000, 0.05);
+        last = now;
+        elapsed += dt;
+
+        cam.wheelBoost *= Math.pow(0.25, dt);
+        if (!cam.dragging) {
+          cam.velX *= Math.pow(0.06, dt);
+          cam.scrollX += (cam.baseSpeed * (0.88 + 0.12 * Math.sin(elapsed * 0.7)) + cam.wheelBoost) * dt + cam.velX * dt;
+        }
+
+        gl.useProgram(prog);
+        gl.uniform2f(uResolution, canvas.width, canvas.height);
+        gl.uniform1f(uTime, elapsed);
+        gl.uniform1f(uScrollX, cam.scrollX);
+        gl.uniform1f(uDpr, dpr);
+        gl.uniform1f(uHdrExposure, HDR_EXPOSURE);
+        gl.uniform1f(uHdrRimGain, HDR_RIM_GAIN);
+        gl.uniform1f(uHdrStreamGain, HDR_STREAM_GAIN);
+        gl.uniform1f(uHdrGlowGain, HDR_GLOW_GAIN);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      }
+
+      resize();
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver((entries) => {
+          active = entries[0].isIntersecting;
+          if (active) { last = performance.now(); frameId = requestAnimationFrame(frame); }
+          else cancelAnimationFrame(frameId);
+        }, { rootMargin: '120px 0px' }).observe(section);
+      } else { active = true; requestAnimationFrame(frame); }
+    })();
+  
 </script>
 </body>
 </html>
