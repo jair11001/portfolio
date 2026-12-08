@@ -491,13 +491,15 @@ body.menu-open .tc{display:none}
 #open .tx i{display:block;flex:none;width:.86em;text-align:center;font-style:normal}#open .tx i.sp{width:.5em}
 #open .opening-glow{position:absolute;inset:-20%;background:radial-gradient(ellipse 28% 16% at 50% 48%,rgba(128,0,32,.20),rgba(128,0,32,.08) 38%,transparent 72%);filter:blur(22px);opacity:0;transform:scale(.78);transition:opacity .9s ease,transform 1.2s cubic-bezier(.16,.84,.24,1)}
 /* 开场双幕：幕布实体遮幅位于闪电层下方，闪电越过幕布；上下幕以独立关键帧向外打开。 */
-#open .h{z-index:2;opacity:1;visibility:hidden;background:linear-gradient(180deg,#11131a 0%,#08090d 100%);transform:translate3d(0,0,0);will-change:transform;backface-visibility:hidden;transition:none}
+/* 图层顺序：闪电画布在底层；上下实体幕布在最上层，不能被不透明 WebGL 画布遮挡。 */
+#open #gl-stage{z-index:1;opacity:1;transition:opacity .22s ease}
+#open .h{z-index:4;opacity:1;visibility:hidden;background:linear-gradient(180deg,#24151a 0%,#160d12 46%,#0d090d 100%);transform:translate3d(0,0,0);will-change:transform;backface-visibility:hidden;transition:none}
 #open.go .h{visibility:visible}
-#open .a{box-shadow:0 1px 0 rgba(230,197,140,.42),0 18px 48px rgba(0,0,0,.38)}
-#open .b{box-shadow:0 -1px 0 rgba(230,197,140,.42),0 -18px 48px rgba(0,0,0,.38)}
-#open #gl-stage{z-index:3}
-#open .t{z-index:4}
-#open .opening-glow{z-index:5}
+#open .a{box-shadow:0 1px 0 rgba(255,224,190,.78),0 18px 48px rgba(0,0,0,.48),inset 0 -1px 0 rgba(255,235,215,.16)}
+#open .b{box-shadow:0 -1px 0 rgba(255,224,190,.78),0 -18px 48px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,235,215,.16)}
+#open.go #gl-stage{opacity:0}
+#open .t{z-index:5}
+#open .opening-glow{z-index:6}
 #open.show .t{opacity:1}#open.show .t::after{width:min(260px,44vw)}#open.show .opening-glow{opacity:1;transform:scale(1.12)}
 /* 双幕位移由 opening-lightning.js 的同帧 Web Animations 驱动；此处只负责显示与层级。 */
 #open.go .t{opacity:0;transition:opacity .28s ease}
