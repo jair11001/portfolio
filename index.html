@@ -491,7 +491,8 @@ body.menu-open .tc{display:none}
 #open .tx i{display:block;flex:none;width:.86em;text-align:center;font-style:normal}#open .tx i.sp{width:.5em}
 #open .opening-glow{position:absolute;inset:-20%;background:radial-gradient(ellipse 28% 16% at 50% 48%,rgba(128,0,32,.20),rgba(128,0,32,.08) 38%,transparent 72%);filter:blur(22px);opacity:0;transform:scale(.78);transition:opacity .9s ease,transform 1.2s cubic-bezier(.16,.84,.24,1)}
 /* 开场双幕：幕布实体遮幅位于闪电层下方，闪电越过幕布；上下幕以独立关键帧向外打开。 */
-#open .h{z-index:2;opacity:1;background:linear-gradient(180deg,#11131a 0%,#08090d 100%);transform:translate3d(0,0,0);will-change:transform;backface-visibility:hidden;transition:none}
+#open .h{z-index:2;opacity:1;visibility:hidden;background:linear-gradient(180deg,#11131a 0%,#08090d 100%);transform:translate3d(0,0,0);will-change:transform;backface-visibility:hidden;transition:none}
+#open.go .h{visibility:visible}
 #open .a{box-shadow:0 1px 0 rgba(230,197,140,.42),0 18px 48px rgba(0,0,0,.38)}
 #open .b{box-shadow:0 -1px 0 rgba(230,197,140,.42),0 -18px 48px rgba(0,0,0,.38)}
 #open #gl-stage{z-index:3}
