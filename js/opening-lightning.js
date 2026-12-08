@@ -811,9 +811,7 @@ window.LIGHTNING_MODE = 'strike';
       function play() {
         if (raf) VisualRuntime.stop('opening-lightning');
         clearTimeout(hideTimer);
-        clearTimeout(revealTimer);
         hideTimer = null;
-        revealTimer = null;
         over = false;
         T0 = 0;
         AT = 0;
