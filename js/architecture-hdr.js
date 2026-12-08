@@ -1,7 +1,7 @@
 /* 古建 HDR：移入纪录片版块，统一 DPR-2，保留高动态光照与形制细节。 */
 
     (() => {
-      const MAX_DPR = 2.0;
+      const MAX_DPR = 1.0;
       const HDR_EXPOSURE = 1.46;
       const HDR_RIM_GAIN = 1.42;
       const HDR_STREAM_GAIN = 1.48;
@@ -450,10 +450,10 @@
 
       let width = 0;
       let height = 0;
-      let dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
+      let dpr = 1;
 
       function resize() {
-        dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
+        dpr = 1;
         const rect = section.getBoundingClientRect();
         width = Math.max(1, rect.width);
         height = Math.max(1, rect.height);
