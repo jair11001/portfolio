@@ -33,7 +33,8 @@ window.LIGHTNING_MODE = 'strike';
       let EV = [], TS = 0;
       const LEAD = 115, RUN = 155, GO_MS = 1280;
       const EXIT_FADE_MS = 500; // 最后渐灭质感收尾约 0.5 秒 (500ms)
-      let hideTimer = null;\n      let revealTimer = null;
+      let hideTimer = null;
+      let revealTimer = null;
 
       // 最多支持 112 条放电线段（主通道 + 竞争先导死胡同分支）传入 GPU 计算连续锥度 SDF
       const MAX_SEGS = 112;
@@ -793,7 +794,9 @@ window.LIGHTNING_MODE = 'strike';
         if (raf) VisualRuntime.stop('opening-lightning');
         raf = 0;
         clearTimeout(hideTimer);
+        clearTimeout(revealTimer);
         hideTimer = null;
+        revealTimer = null;
         document.documentElement.classList.remove('opening');
       }
 
@@ -808,7 +811,9 @@ window.LIGHTNING_MODE = 'strike';
       function play() {
         if (raf) VisualRuntime.stop('opening-lightning');
         clearTimeout(hideTimer);
+        clearTimeout(revealTimer);
         hideTimer = null;
+        revealTimer = null;
         over = false;
         T0 = 0;
         AT = 0;
