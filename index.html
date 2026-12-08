@@ -190,9 +190,12 @@ body.menu-open .nav{color:var(--on);background:transparent;backdrop-filter:none}
 .fade{opacity:0;transform:translateY(22px);transition:opacity 1.4s var(--ease-veil) var(--d,1s),transform 1.8s var(--ease-rise) var(--d,1s)}
 .loaded .fade{opacity:1;transform:none}
 .hp{justify-self:end;width:min(100%,400px)}
-.hp .media{--mh:56vh}
-.hp .media.has-src{background-color:#F7F4EE;padding:12px}
-.hp .media.has-image{box-shadow:0 1px 2px rgba(29,27,24,.08),0 40px 70px -40px rgba(32,22,10,.6)}
+.hp .media{--mh:56vh;box-shadow:none!important;overflow:visible}
+.hp .media.has-src{background:none;padding:0;animation:none}
+.hp .media.has-image{box-shadow:none!important}
+.hp .media::after{display:none!important}
+.hp .media img,.hp .media.has-image.inview img,.hp .media:hover img{opacity:1;filter:none!important;transform:none!important;transition:none!important;--blur:0px;--exp:1;--des:1;--lift:1}
+.hp .media.has-image{overflow:visible}
 .hp figcaption i{font:500 .74rem var(--sans);letter-spacing:.24em;text-transform:uppercase;font-style:normal;color:var(--zhu)}
 .hp:not(:has(.has-src)){align-self:end}
 .hp:not(:has(.has-src)) figcaption{writing-mode:vertical-rl;justify-self:end;font-size:1.3rem}
@@ -647,13 +650,13 @@ body.menu-open .tc{display:none}
         <div><dt>联系</dt><dd><a href="mailto:shanshifilm@163.com">shanshifilm@163.com</a></dd></div>
       </dl>
     </div>
-    <figure class="hp fade" style="--d:.7s"><div class="media" data-label="证件照" data-slot="profile" style="--ph:3/4"></div><figcaption><i>Screenwriter, Producer &amp; Curator</i></figcaption></figure>
+    <figure class="hp"><div class="media" data-label="证件照" data-slot="profile" style="--ph:3/4"></div><figcaption><i>Screenwriter, Producer &amp; Curator</i></figcaption></figure>
   </div>
   <div class="creds fade" style="--d:1.35s">
     <a href="#jinshi"><i>Curation</i><b>创立「晋师在场」</b><span><span class="nw">九场学术活动，</span><span class="nw">累计 3000+ 人次参与</span></span></a>
     <a href="#jury"><i>Jury</i><b><em class="nw">第 38 届大众电影百花奖</em><br>终评观众评委</b><span>另受邀担任长安城真实影像计划、FBS 青年影展等评审</span></a>
-    <a href="#screenplay"><i>Screenplay</i><b>剧本《近期有雪》</b><span><span class="nw">入围首届金熊猫</span><span class="nw">剧本创投，</span><span class="nw">707 部投稿遴选 30 部</span></span></a>
-    <a href="#publications"><i>Research</i><b>期刊发表与影评获奖</b><span><span class="nw">《中国电影市场》</span><span class="nw">发表论文，</span><span class="nw">获浙江大学生</span><span class="nw">电影季最佳学术奖</span></span></a>
+    <a href="#screenplay"><i>Screenplay</i><b>剧本《近期有雪》</b><span><span class="nw">入围首届金熊猫剧本创投，</span><span class="nw">707 部投稿遴选 30 部</span></span></a>
+    <a href="#publications"><i>Research</i><b>期刊发表与影评获奖</b><span><span class="nw">《中国电影市场》发表论文，</span><span class="nw">获浙江大学生电影季最佳学术奖</span></span></a>
   </div>
 </header></div>
 <!-- 02 JURY -->
