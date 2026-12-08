@@ -11,7 +11,7 @@
 <meta property="og:description" content="白杰个人作品档案：编剧、制片、策展与电影研究，涵盖电影节展评审、影像创作、学术发表及文化项目实践。">
 <meta property="og:type" content="website">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<script>try{if(!sessionStorage.getItem("opened")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("opening")}catch(e){}</script>
+<script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("opening")}catch(e){}</script>
 <title>白杰 — Film / Culture / Production / Research</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- 若国内访问字体较慢，可把下面的 fonts.googleapis.com 换成 fonts.loli.net（同内容镜像）；字体加载不到时会自动退回系统宋体 -->
@@ -123,14 +123,14 @@ body{text-wrap:pretty}
 dt,dd,figcaption b,figcaption span,.cap,.lab,.k2,.pgh,.ro,.wk,.gr,.gt,.aws li,.creds span,.st span,.ast span,.sop h4,.crit-src{text-wrap:balance}
 h1,h2,h3,h4{text-wrap:balance;word-break:normal;overflow-wrap:break-word;font-weight:700}
 figure{margin:0}
-main{position:relative}
+main{position:relative;z-index:1}
 .nw{white-space:nowrap;font-style:normal}
 .w{width:min(1240px,calc(100% - 2*var(--gut)));margin-inline:auto}
 ::selection{background:var(--zhu);color:#fff}
 .is-empty{display:none!important}
 /* 纸面颗粒：极细、静态质感，只做微小抖动 */
 .grain{position:fixed;inset:-80px;z-index:250;pointer-events:none;opacity:.13;animation:grainjit .9s steps(1,end) infinite;will-change:transform;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='512' height='512'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='1' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .47 0 0 0 0 .42 0 0 0 1.5 -.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E");background-size:512px 512px}
-.cover{position:relative;background:rgba(235,230,219,.91)}
+.cover{position:relative}
 #portfolio-bg{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none;background:#080a0f}
 @keyframes grainjit{0%{transform:translate(0,0)}12%{transform:translate(-26px,14px)}25%{transform:translate(18px,-30px)}37%{transform:translate(-12px,-8px)}50%{transform:translate(30px,22px)}62%{transform:translate(-34px,-16px)}75%{transform:translate(10px,28px)}87%{transform:translate(-20px,24px)}100%{transform:translate(0,0)}}
 .lab{font:500 .78rem/1.7 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--mute)}
@@ -175,15 +175,15 @@ body.menu-open .sheet{clip-path:inset(0);visibility:visible}
 body.menu-open .sheet a{transform:none;opacity:1;transition-delay:calc(.25s + var(--i)*45ms)}
 body.menu-open .nav{color:var(--on);background:transparent;backdrop-filter:none}
 /* ---------- 03 版块与标题 ---------- */
-.s{padding:var(--sec-y) 0;position:relative;background:rgba(235,230,219,.90)}
-.s.b2{background:rgba(225,219,205,.91)}
+.s{padding:var(--sec-y) 0;position:relative}
+
 .s.b2:has(+.s.b2){padding-bottom:clamp(40px,5vw,72px)}
 .s.b2+.s.b2{padding-top:0}
 .s.slim{padding:clamp(36px,4.4vw,60px) 0 clamp(40px,5vw,68px)}
 .s.slim .hd{margin-bottom:clamp(18px,2.2vw,28px)}
 .s.tail{padding-bottom:clamp(40px,5vw,72px)}
-.s.dk,.contact{background:linear-gradient(180deg,rgba(16,18,23,.91),rgba(5,7,10,.94));color:var(--on)}
-.s.dk2{background:rgba(6,8,12,.88)}
+.s.dk,.contact{color:var(--on)}
+
 .dk .lab,.contact .lab{color:#8E959C}
 .dk h2,.dk h3,.contact h2{text-shadow:0 0 24px rgba(200,216,238,.16)}
 /* 相邻同色版块之间的一道细分隔线 */
@@ -367,8 +367,12 @@ body.menu-open .nav{color:var(--on);background:transparent;backdrop-filter:none}
 .sop h4{font:700 1.15rem/1.5 var(--cn);margin:6px 0 10px}
 .sop p{font-size:.93rem;line-height:2;color:var(--ink-2);margin:0}
 /* ---------- 09 剧本 ---------- */
-#screenplay{overflow:hidden}
+#screenplay{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(180deg,#101217 0%,#080a0e 100%)}
 #screenplay>.w{position:relative;z-index:1}
+.snow-scene{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+#darkroomScrim{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.56;background:radial-gradient(circle at 18% 22%,rgba(154,188,236,.052),transparent 44%),radial-gradient(circle at 82% 18%,rgba(168,198,240,.038),transparent 48%),radial-gradient(circle at 84% 88%,rgba(214,168,106,.045),transparent 44%),radial-gradient(ellipse 115% 115% at 50% 50%,transparent 46%,rgba(0,1,3,.76) 100%),linear-gradient(180deg,rgba(1,2,5,.24),rgba(4,7,14,.04) 56%,rgba(112,142,184,.048))}
+#snowCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1;pointer-events:none}
+#grainCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;opacity:.22;mix-blend-mode:screen}
 .sp-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 48px;flex-wrap:wrap;padding-bottom:clamp(28px,3.6vw,52px);border-bottom:1px solid var(--on-line)}
 .sp-head h3{margin:16px 0 0 -.4em;font:700 clamp(52px,9vw,140px)/1.05 var(--cn);letter-spacing:var(--ls-display);white-space:nowrap;text-wrap:nowrap}
 .sp-sub{text-align:right;padding-bottom:.6em}
@@ -538,6 +542,11 @@ body.menu-open .tc{display:none}
 .lens{position:fixed;inset:0;z-index:89;pointer-events:none;background:radial-gradient(ellipse 140% 120% at 50% 50%,transparent 66%,rgba(16,10,4,.12))}
 /* ---------- 19 开场：HDR 体积雷云、物理闪电与双幕开启 ---------- */
 #open{display:none;position:fixed;inset:0;z-index:300;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse 75% 55% at 50% 48%,rgba(104,72,39,.24),transparent 70%),#050609}
+#open{isolation:isolate}
+#gl-stage{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
+#open .h{z-index:2;background:linear-gradient(180deg,rgba(9,10,14,.16),rgba(5,6,9,.22))}
+#open .t{z-index:3}
+#open .opening-glow{z-index:4}
 .opening #open{display:block}
 #open .h{position:absolute;left:0;right:0;height:50.3%;background:linear-gradient(180deg,#090a0e,#050609);transition:transform .68s var(--ease-io)}
 #open .a{top:0}#open .b{bottom:0}
@@ -653,30 +662,6 @@ body.menu-open .tc{display:none}
 @media(prefers-reduced-motion:reduce){#open .h,#open .t,#open .opening-glow{transition:none}}
 
 
-/* ---------- 全局 HDR 背景与场景隔离 ---------- */
-#portfolio-bg{opacity:1;transition:opacity .5s ease}
-/* HDR 是全站主背景：普通区块保持透明，不再用整块米白纸底覆盖 */
-main,.contact{position:relative;z-index:1}
-.cover,.s,.s.b2{background:transparent}
-/* 深色内容区只保留轻薄遮罩，允许全局 HDR 光影透出 */
-.s.dk,.contact{background:linear-gradient(180deg,rgba(16,18,23,.24),rgba(5,7,10,.30))}
-.s.dk2{background:rgba(6,8,12,.24)}
-/* 两个专属场景保持独立、不透出全站 HDR */
-#screenplay{background:linear-gradient(180deg,#101217 0%,#080a0e 100%)}
-#documentary{background:radial-gradient(ellipse 60% 50% at 82% 22%,rgba(217,178,106,.10),transparent 70%),#05070a}
-#open{isolation:isolate}
-#gl-stage{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
-#open .h{z-index:2}
-#open .h{background:linear-gradient(180deg,rgba(9,10,14,.16),rgba(5,6,9,.22))}
-#open .t{z-index:3}
-#open .opening-glow{z-index:4}
-#screenplay{position:relative;isolation:isolate}
-#screenplay>.w{position:relative;z-index:1}
-.snow-scene{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
-#darkroomScrim{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.56;background:radial-gradient(circle at 18% 22%,rgba(154,188,236,.052),transparent 44%),radial-gradient(circle at 82% 18%,rgba(168,198,240,.038),transparent 48%),radial-gradient(circle at 84% 88%,rgba(214,168,106,.045),transparent 44%),radial-gradient(ellipse 115% 115% at 50% 50%,transparent 46%,rgba(0,1,3,.76) 100%),linear-gradient(180deg,rgba(1,2,5,.24),rgba(4,7,14,.04) 56%,rgba(112,142,184,.048))}
-#snowCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1;pointer-events:none}
-#grainCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;opacity:.22;mix-blend-mode:screen}
-@media(prefers-reduced-motion:reduce){#portfolio-bg{transition:none}}
 </style>
 </head>
 <body>
@@ -1598,9 +1583,9 @@ lb.addEventListener('touchend',function(e){if(tx===null)return;var d=e.changedTo
           const r = txEl.getBoundingClientRect();
           const cx = (r.left + r.width * 0.5) / Math.max(W, 1) * aspect;
           const cy = (r.top + r.height * 0.5) / Math.max(H, 1);
-          startX = cx + rnd(-0.22, 0.22) * aspect;
+          startX = cx + rnd(-0.085, 0.085) * aspect;
           startY = -0.02;
-          endX = cx + rnd(-0.04, 0.04) * aspect;
+          endX = cx + rnd(-0.012, 0.012) * aspect;
           endY = cy;
           cloudEntryPt = [startX, 0.08];
           targetPt = [endX, endY];
@@ -1654,7 +1639,7 @@ lb.addEventListener('touchend',function(e){if(tx===null)return;var d=e.changedTo
 
         TS = LEAD + RUN;
 
-        const branchCount = 6;
+        const branchCount = 5;
         for (let b = 0; b < branchCount; b++) {
           const frac = Math.pow(Math.random(), 1.15) * 0.74 + 0.08;
           const nodeIdx = Math.min(mainPts.length - 3, Math.max(2, Math.floor(frac * mainPts.length)));
@@ -1666,7 +1651,7 @@ lb.addEventListener('touchend',function(e){if(tx===null)return;var d=e.changedTo
           let ang = baseAng + side * rnd(0.32, 0.78);
           if (Math.sin(ang) < 0.25) ang = Math.PI * 0.5 + side * rnd(0.2, 0.55);
 
-          const reach = rnd(0.11, 0.24) * (1.0 - frac * 0.35);
+          const reach = rnd(0.055, 0.12) * (1.0 - frac * 0.35);
           const bx = origin[0] + Math.cos(ang) * reach;
           const by = origin[1] + Math.sin(ang) * reach;
           const bPts = subdividePhysical(origin, [bx, by], 0.20, 0.025);
@@ -1819,7 +1804,6 @@ lb.addEventListener('touchend',function(e){if(tx===null)return;var d=e.changedTo
           over = true;
           cancelAnimationFrame(raf);
           document.documentElement.classList.remove('opening');
-          try { sessionStorage.setItem('opened', '1'); } catch (e) {}
         }, 850);
       }
 
