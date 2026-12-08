@@ -4,7 +4,7 @@ window.LIGHTNING_MODE = 'strike';
       if (!document.documentElement.classList.contains('opening')) return;
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) { document.documentElement.classList.remove('opening'); return; }
       const MODE = window.LIGHTNING_MODE || 'sky'; // 'sky' or 'strike'
-      const MAX_DPR = 2.0;
+      const MAX_DPR = 1.0;
       const openEl = document.getElementById('open');
       const canvas = document.getElementById('gl-stage');
       const txEl = document.getElementById('tx');
@@ -33,7 +33,7 @@ window.LIGHTNING_MODE = 'strike';
       let EV = [], TS = 0;
       const LEAD = 115, RUN = 155, GO_MS = 1280;
       const EXIT_FADE_MS = 500; // 最后渐灭质感收尾约 0.5 秒 (500ms)
-      let hideTimer = null;
+      let hideTimer = null;\n      let revealTimer = null;
 
       // 最多支持 112 条放电线段（主通道 + 竞争先导死胡同分支）传入 GPU 计算连续锥度 SDF
       const MAX_SEGS = 112;
@@ -425,7 +425,7 @@ window.LIGHTNING_MODE = 'strike';
       }
 
       function resizeBuffers() {
-        dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
+        dpr = 1;
         W = Math.max(1, window.innerWidth);
         H = Math.max(1, window.innerHeight);
         const [bufW, bufH] = computeClampedRenderSize(W, H, dpr);
@@ -802,7 +802,7 @@ window.LIGHTNING_MODE = 'strike';
         openEl.classList.add('go');
         clearTimeout(hideTimer);
         // 双幕退场完成后结束唯一一条渲染循环，随后不再重启闪电。
-        hideTimer = setTimeout(finishOpening, 1080);
+        hideTimer = setTimeout(finishOpening, 1200);
       }
 
       function play() {
@@ -821,11 +821,12 @@ window.LIGHTNING_MODE = 'strike';
         resizeBuffers();
         buildPhysicalLightning();
         EV = [
-          [60, () => openEl.classList.add('show')],
-          [GO_MS, reveal]
+          [60, () => openEl.classList.add('show')]
         ];
         raf = 1;
         VisualRuntime.start('opening-lightning', tick);
+        // 独立于 WebGL 帧循环触发幕布，避免渲染帧调度异常时跳过开合。
+        revealTimer = setTimeout(reveal, GO_MS);
       }
 
       replayBtn.addEventListener('click', play);
