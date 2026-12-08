@@ -802,7 +802,7 @@ window.LIGHTNING_MODE = 'strike';
         openEl.classList.add('go');
         clearTimeout(hideTimer);
         // 双幕退场完成后结束唯一一条渲染循环，随后不再重启闪电。
-        hideTimer = setTimeout(finishOpening, 850);
+        hideTimer = setTimeout(finishOpening, 1080);
       }
 
       function play() {
