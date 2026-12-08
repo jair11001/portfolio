@@ -34,6 +34,7 @@ window.LIGHTNING_MODE = 'strike';
       const LEAD = 115, RUN = 155, GO_MS = 1000;
       const EXIT_FADE_MS = 500; // 最后渐灭质感收尾约 0.5 秒 (500ms)
       let hideTimer = null;
+      let curtainAnimations = [];
 
 
       // 最多支持 112 条放电线段（主通道 + 竞争先导死胡同分支）传入 GPU 计算连续锥度 SDF
@@ -797,15 +798,46 @@ window.LIGHTNING_MODE = 'strike';
         raf = 0;
         clearTimeout(hideTimer);
         hideTimer = null;
+        curtainAnimations = [];
         document.documentElement.classList.remove('opening');
       }
 
       function reveal() {
         if (openEl.classList.contains('go')) return;
+        // 先让两块幕布在同一帧进入可见状态，再由同一组时间参数驱动反向开启。
+        const upper = openEl.querySelector('.h.a');
+        const lower = openEl.querySelector('.h.b');
+        if (!upper || !lower || typeof upper.animate !== 'function') {
+          finishOpening();
+          return;
+        }
         openEl.classList.add('go');
+        upper.style.transform = 'translate3d(0,0,0)';
+        lower.style.transform = 'translate3d(0,0,0)';
+        // 同步读取布局，确保两块幕布的起始位置均已提交，再同时启动动画。
+        upper.getBoundingClientRect();
+        lower.getBoundingClientRect();
+        const timing = {
+          duration: 1020,
+          easing: 'cubic-bezier(.76,0,.24,1)',
+          fill: 'forwards'
+        };
+        curtainAnimations = [
+          upper.animate(
+            [{ transform: 'translate3d(0,0,0)' }, { transform: 'translate3d(0,-102%,0)' }],
+            timing
+          ),
+          lower.animate(
+            [{ transform: 'translate3d(0,0,0)' }, { transform: 'translate3d(0,102%,0)' }],
+            timing
+          )
+        ];
         clearTimeout(hideTimer);
-        // 双幕动画结束事件负责正常收尾；定时器仅作为浏览器动画事件丢失时的兜底。
-        hideTimer = setTimeout(finishOpening, 1400);
+        // 正常情况下必须等两块幕布都完成；兜底只处理浏览器中断动画的极端情况。
+        hideTimer = setTimeout(finishOpening, 1600);
+        Promise.all(curtainAnimations.map(animation => animation.finished))
+          .then(() => finishOpening())
+          .catch(() => finishOpening());
       }
 
       function play() {
@@ -815,6 +847,13 @@ window.LIGHTNING_MODE = 'strike';
         over = false;
         T0 = 0;
         AT = 0;
+        curtainAnimations.forEach(animation => {
+          try { animation.cancel(); } catch (_) {}
+        });
+        curtainAnimations = [];
+        openEl.querySelectorAll('.h').forEach(panel => {
+          panel.style.transform = 'translate3d(0,0,0)';
+        });
         openEl.classList.remove('go');
         openEl.classList.remove('show');
         if (txEl) {
