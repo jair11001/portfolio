@@ -111,8 +111,8 @@ window.SITE_IMAGES = {
 @property --des{syntax:"<number>";inherits:false;initial-value:1}
 @property --lift{syntax:"<number>";inherits:false;initial-value:1}
 *,*::before,*::after{box-sizing:border-box;cursor:default}
-html{font-size:17px;scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:64px}
-body{margin:0;background:linear-gradient(180deg,#EEE9DF,var(--paper));color:var(--ink);font:400 1rem/var(--lh-body) var(--cn);letter-spacing:var(--ls-body);-webkit-font-smoothing:antialiased;font-kerning:normal;font-synthesis-style:none;text-autospace:normal;line-break:strict;overflow-x:hidden}
+html{font-size:17px;scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:64px;background:#07090d}
+body{margin:0;position:relative;isolation:isolate;background:transparent;color:var(--ink);font:400 1rem/var(--lh-body) var(--cn);letter-spacing:var(--ls-body);-webkit-font-smoothing:antialiased;font-kerning:normal;font-synthesis-style:none;text-autospace:normal;line-break:strict;overflow-x:hidden}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--zhu);outline-offset:4px}
@@ -130,6 +130,8 @@ main{position:relative}
 .is-empty{display:none!important}
 /* 纸面颗粒：极细、静态质感，只做微小抖动 */
 .grain{position:fixed;inset:-80px;z-index:250;pointer-events:none;opacity:.13;animation:grainjit .9s steps(1,end) infinite;will-change:transform;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='512' height='512'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='1' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .47 0 0 0 0 .42 0 0 0 1.5 -.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E");background-size:512px 512px}
+.cover{position:relative;background:rgba(235,230,219,.91)}
+#portfolio-bg{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:-1;pointer-events:none;background:#080a0f}
 @keyframes grainjit{0%{transform:translate(0,0)}12%{transform:translate(-26px,14px)}25%{transform:translate(18px,-30px)}37%{transform:translate(-12px,-8px)}50%{transform:translate(30px,22px)}62%{transform:translate(-34px,-16px)}75%{transform:translate(10px,28px)}87%{transform:translate(-20px,24px)}100%{transform:translate(0,0)}}
 .lab{font:500 .78rem/1.7 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--mute)}
 .red{color:var(--zhu)}.dk .red{color:var(--zhu-lt)}
@@ -173,15 +175,15 @@ body.menu-open .sheet{clip-path:inset(0);visibility:visible}
 body.menu-open .sheet a{transform:none;opacity:1;transition-delay:calc(.25s + var(--i)*45ms)}
 body.menu-open .nav{color:var(--on);background:transparent;backdrop-filter:none}
 /* ---------- 03 版块与标题 ---------- */
-.s{padding:var(--sec-y) 0;position:relative}
-.s.b2{background:var(--paper-2)}
+.s{padding:var(--sec-y) 0;position:relative;background:rgba(235,230,219,.90)}
+.s.b2{background:rgba(225,219,205,.91)}
 .s.b2:has(+.s.b2){padding-bottom:clamp(40px,5vw,72px)}
 .s.b2+.s.b2{padding-top:0}
 .s.slim{padding:clamp(36px,4.4vw,60px) 0 clamp(40px,5vw,68px)}
 .s.slim .hd{margin-bottom:clamp(18px,2.2vw,28px)}
 .s.tail{padding-bottom:clamp(40px,5vw,72px)}
-.s.dk,.contact{background:radial-gradient(120% 80% at 50% 0%,#18181A 0%,#0A0A0B 100%),#0A0A0B;color:var(--on)}
-.s.dk2{background:var(--screen-2)}
+.s.dk,.contact{background:linear-gradient(180deg,rgba(16,18,23,.91),rgba(5,7,10,.94));color:var(--on)}
+.s.dk2{background:rgba(6,8,12,.88)}
 .dk .lab,.contact .lab{color:#8E959C}
 .dk h2,.dk h3,.contact h2{text-shadow:0 0 24px rgba(200,216,238,.16)}
 /* 相邻同色版块之间的一道细分隔线 */
@@ -389,12 +391,9 @@ body.menu-open .nav{color:var(--on);background:transparent;backdrop-filter:none}
 .next-in h3{margin:0;font:700 clamp(24px,2.5vw,34px)/1.2 var(--cn);letter-spacing:.2em;text-indent:.2em;color:#E6DFD0}
 .next-in p{margin:0;color:var(--on-mute);letter-spacing:.2em;text-indent:.2em;font-size:.92rem}
 /* ---------- 10 纪录片：金线描绘的重檐庑殿顶 ---------- */
-#documentary{--grade:contrast(1);--grade-hi:contrast(1);overflow:hidden;background:radial-gradient(ellipse 60% 50% at 82% 22%,rgba(217,178,106,.13),transparent 70%),var(--screen-2)}
+#documentary{--grade:contrast(1);--grade-hi:contrast(1);overflow:hidden;background:radial-gradient(ellipse 60% 50% at 82% 22%,rgba(217,178,106,.10),transparent 70%),rgba(5,7,10,.86)}
 #documentary>.w{position:relative;z-index:1}
-.doc-art{position:absolute;left:max(-3vw,calc(50vw - 620px - min(6.7vw,108px)));top:clamp(8px,2.4vw,40px);width:min(62vw,1000px);aspect-ratio:1000/480;opacity:.22;pointer-events:none;z-index:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%);mask-image:linear-gradient(90deg,transparent,#000 10%)}
-.doc-art svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 5px rgba(217,178,106,.3))}
-.doc-art path{fill:none;stroke:#D9B26A;stroke-width:1.15;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2s var(--ease-io) calc(var(--i)*.09s)}
-.doc-art.in path{stroke-dashoffset:0}
+#architecture-gl-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:auto;touch-action:pan-y;opacity:.9}
 .doc-top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4.4fr);gap:clamp(32px,6vw,96px);align-items:stretch}
 .doc-top:not(:has(.d-poster .has-src)){grid-template-columns:minmax(0,1fr)}
 .doc-copy{display:flex;flex-direction:column;justify-content:flex-start;gap:clamp(24px,3vw,40px);min-width:0}
@@ -568,7 +567,6 @@ body.menu-open .tc{display:none}
   .syn-fig{max-width:320px}
   .d-poster{justify-self:start;max-width:min(100%,440px)}
   .d-poster .media{margin-left:0}
-  .doc-art{left:50%;transform:translateX(-50%);width:min(150vw,900px);opacity:.16;-webkit-mask-image:none;mask-image:none}
   .strip{grid-template-columns:repeat(3,minmax(0,1fr))}
   .contact-grid{grid-template-columns:minmax(0,1fr);gap:22px}
 }
@@ -634,7 +632,6 @@ body.menu-open .tc{display:none}
   .media img{opacity:1;--blur:0px;--exp:1;--des:1;transform:none}
   .hero h1 .ch>span,.fade{transform:none;opacity:1;filter:none}
   .js .rv .no,.js .rv .mk>*,.js .rv p{clip-path:none;transform:none;opacity:1}
-  .doc-art path{stroke-dashoffset:0}
   .grain{display:none}
 }
 
@@ -644,18 +641,8 @@ body.menu-open .tc{display:none}
 .media.has-image img{cursor:zoom-in}
 
 
-/* ---------- 23 统一暗房背景与联系入口 ---------- */
-html{background:#07090d}
-body{position:relative;isolation:isolate;background:transparent}
-#portfolio-bg{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:-1;pointer-events:none;background:#080a0f}
-.cover{position:relative;background:rgba(235,230,219,.91)}
-.s:not(.dk):not(.b2){background:rgba(235,230,219,.90)}
-.s.b2{background:rgba(225,219,205,.91)}
-.s.dk,.contact{background:linear-gradient(180deg,rgba(16,18,23,.91),rgba(5,7,10,.94));color:var(--on)}
-.s.dk2{background:rgba(6,8,12,.88)}
-#documentary{background:radial-gradient(ellipse 60% 50% at 82% 22%,rgba(217,178,106,.10),transparent 70%),rgba(5,7,10,.86)}
-#documentary>.w{position:relative;z-index:1}
-#architecture-gl-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:auto;touch-action:pan-y;opacity:.9}
+
+/* 联系入口：香槟金字光，保持无底板的文字链接。 */
 .contact-projects{display:grid;gap:9px;margin:clamp(18px,2vw,26px) 0}
 .contact-project-link,.contact-product-link{color:#E6C58C;text-decoration:none;text-shadow:0 0 9px rgba(230,197,140,.34),0 0 24px rgba(207,157,84,.2);transition:color .3s ease,text-shadow .3s ease}
 .contact-project-link{display:inline-flex;align-items:center;gap:.55em;width:max-content;max-width:100%;font:600 clamp(16px,1.25vw,19px)/1.7 var(--cn);letter-spacing:.04em}
@@ -663,7 +650,7 @@ body{position:relative;isolation:isolate;background:transparent}
 .contact-platform{margin:0;color:var(--on-mute);font-size:.94rem;line-height:1.9}
 .contact-product-link{font-weight:700;white-space:nowrap}
 .contact-project-link:hover,.contact-product-link:hover{color:#FFF0C9;text-shadow:0 0 12px rgba(255,226,170,.7),0 0 34px rgba(224,174,102,.38)}
-@media(max-width:640px){#portfolio-bg{opacity:.92}.contact-project-link{font-size:16px}.contact-platform{font-size:.88rem}#architecture-gl-canvas{opacity:.72}}
+@media(max-width:640px){.contact-project-link{font-size:16px}.contact-platform{font-size:.88rem}#architecture-gl-canvas{opacity:.72}}
 @media(prefers-reduced-motion:reduce){#open .h,#open .t,#open .opening-glow{transition:none}}
 
 </style>
