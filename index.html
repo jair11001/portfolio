@@ -490,11 +490,14 @@ body.menu-open .tc{display:none}
 #open .tx{text-transform:uppercase;display:flex;justify-content:center;color:#800020;text-shadow:0 0 12px rgba(128,0,32,.24),0 0 42px rgba(128,0,32,.16);will-change:opacity}
 #open .tx i{display:block;flex:none;width:.86em;text-align:center;font-style:normal}#open .tx i.sp{width:.5em}
 #open .opening-glow{position:absolute;inset:-20%;background:radial-gradient(ellipse 28% 16% at 50% 48%,rgba(128,0,32,.20),rgba(128,0,32,.08) 38%,transparent 72%);filter:blur(22px);opacity:0;transform:scale(.78);transition:opacity .9s ease,transform 1.2s cubic-bezier(.16,.84,.24,1)}
-#open .h{z-index:2;background:linear-gradient(180deg,rgba(9,10,14,.16),rgba(5,6,9,.22))}
+/* 上下双幕必须形成清晰的实体遮幅：闪电透过暗幕显现，随后上下幕分别向外开启。 */
+#open .h{z-index:2;background:linear-gradient(180deg,rgba(20,22,29,.82),rgba(5,6,9,.76));transition:transform .92s cubic-bezier(.76,0,.24,1);will-change:transform;backface-visibility:hidden}
+#open .a{box-shadow:0 1px 0 rgba(230,197,140,.22),0 18px 48px rgba(0,0,0,.24)}
+#open .b{box-shadow:0 -1px 0 rgba(230,197,140,.22),0 -18px 48px rgba(0,0,0,.24)}
 #open .t{z-index:3}
 #open .opening-glow{z-index:4}
 #open.show .t{opacity:1}#open.show .t::after{width:min(260px,44vw)}#open.show .opening-glow{opacity:1;transform:scale(1.12)}
-#open.go .a{transform:translateY(-101%)}#open.go .b{transform:translateY(101%)}#open.go .t{opacity:0;transition-duration:.28s}#open.go .opening-glow{opacity:0;transition-duration:.45s}
+#open.go .a{transform:translate3d(0,-102%,0)}#open.go .b{transform:translate3d(0,102%,0)}#open.go .t{opacity:0;transition-duration:.28s}#open.go .opening-glow{opacity:0;transition-duration:.45s}
 /* ---------- 21 响应式（统一放在最后，保证覆盖顺序正确） ---------- */
 @media(max-width:1080px){
   .links{gap:4px 14px}.links a{font-size:.74rem}
