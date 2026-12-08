@@ -90,11 +90,11 @@ window.SITE_IMAGES = {
    ===================================================================== */
 /* ---------- 01 基础 ---------- */
 :root{
-  /* 全站 HDR 暗场文字系统；纸白仅作为局部实体卡片材质，不再铺满页面 */
-  --paper:#EBE6DB;--paper-2:#E1DBCD;--ink:#F0ECE4;--ink-2:#D5D0C7;--mute:#B8B1A6;
-  --line:rgba(240,236,228,.20);--line-2:rgba(240,236,228,.34);
-  --zhu:#D69A72;--zhu-lt:#E8C58C;
-  --screen:#0A0A0B;--screen-2:#0C0C0D;--on:#E6EAED;--on-mute:#9AA0A7;--on-line:rgba(226,232,240,.14);
+  /* 全站 HDR 文字系统：暖调象牙白为主，雾灰为辅助，香槟金仅用于强调；实体纸卡保留局部独立色彩 */
+  --paper:#EBE6DB;--paper-2:#E1DBCD;--ink:#F1EEE7;--ink-2:#D2CDC3;--mute:#AAA397;
+  --line:rgba(241,238,231,.20);--line-2:rgba(241,238,231,.34);
+  --zhu:#CDA878;--zhu-lt:#E5C58F;
+  --screen:#0A0A0B;--screen-2:#0C0C0D;--on:#F1EEE7;--on-mute:#B0AAA0;--on-line:rgba(241,238,231,.16);
   --cn:"Noto Serif SC","Songti SC","STSong","Source Han Serif SC","SimSun",serif;
   --en:"Instrument Serif","Cormorant Garamond",Georgia,serif;
   --sans:"Inter",-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;
@@ -125,8 +125,6 @@ dt,dd,figcaption b,figcaption span,.cap,.lab,.k2,.pgh,.ro,.wk,.gr,.gt,.aws li,.c
 h1,h2,h3,h4{text-wrap:balance;word-break:normal;overflow-wrap:break-word;font-weight:700}
 figure{margin:0}
 main{position:relative;z-index:1}
-/* HDR 可见但不牺牲文字对比：统一暗场只压低高亮，不覆盖背景纹理 */
-main::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(5,7,11,.42) 0%,rgba(5,7,11,.28) 34%,rgba(5,7,11,.34) 68%,rgba(5,7,11,.46) 100%)}
 .nw{white-space:nowrap;font-style:normal}
 .w{width:min(1240px,calc(100% - 2*var(--gut)));margin-inline:auto}
 ::selection{background:var(--zhu);color:#fff}
@@ -1035,7 +1033,7 @@ lb.addEventListener('touchend',function(e){if(tx===null)return;var d=e.changedTo
       if (!document.documentElement.classList.contains('opening')) return;
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) { document.documentElement.classList.remove('opening'); return; }
       const MODE = window.LIGHTNING_MODE || 'sky'; // 'sky' or 'strike'
-      const MAX_DPR = 4.0;
+      const MAX_DPR = 2.0;
       const openEl = document.getElementById('open');
       const canvas = document.getElementById('gl-stage');
       const txEl = document.getElementById('tx');
@@ -1872,7 +1870,7 @@ document.body.appendChild(d)},4000)})();
 /* 全站背景：暗房光场与多级 Bloom。 */
 
     (function () {
-      const MAX_DPR = 3.0;
+      const MAX_DPR = 2.0;
       const canvas = document.getElementById('portfolio-bg');
       const gl = canvas.getContext('webgl2', {
         alpha: false,
@@ -1899,10 +1897,7 @@ document.body.appendChild(d)},4000)})();
         }
       `;
 
-      // v7_4：整文件重构版本：
-      // 1. DPR 上限提升至 3.0，含 GPU 纹理尺寸安全限制与高 DPR 亚像素/胶片颗粒尺度联动
-      // 2. HDR 强度进一步拉高：提升暖金/钢蓝高光能量、高光面纱峰值与多级 Bloom 光晕权重，同时保留暗房底色沉稳度
-      // 3. 延续流动速度降慢约 35% 与高光色彩质感增强的整体设计语言
+      // 全站 HDR：统一 DPR 2.0 上限；保留完整 HDR 光照、色彩能量与多级 Bloom。
       const fs = `#version 300 es
         precision highp float;
         in vec2 vUv;
@@ -2300,10 +2295,10 @@ document.body.appendChild(d)},4000)})();
   
 </script>
 <script>
-/* 古建 HDR：移入纪录片版块，保留 DPR-3、高动态光照与形制细节。 */
+/* 古建 HDR：移入纪录片版块，统一 DPR-2，保留高动态光照与形制细节。 */
 
     (() => {
-      const MAX_DPR = 3.0;
+      const MAX_DPR = 2.0;
       const HDR_EXPOSURE = 1.46;
       const HDR_RIM_GAIN = 1.42;
       const HDR_STREAM_GAIN = 1.48;
@@ -2863,7 +2858,7 @@ document.body.appendChild(d)},4000)})();
 <script>
 
     (() => {
-      const MAX_DPR = 3.0;
+      const MAX_DPR = 2.0;
       const HDR_GAIN = 1.56;
       const section = document.getElementById('screenplay');
       if (!section) return;
@@ -2919,7 +2914,7 @@ document.body.appendChild(d)},4000)})();
         mgSprites.length = 0;
         bokehSprites.length = 0;
 
-        // 1. 前景高质感冰晶簇精灵（144x144）：适配最高 3x DPR 亚像素棱面与强化 HDR 散射光晕
+        // 1. 前景高质感冰晶簇精灵（144x144）：适配最高 2x DPR 亚像素棱面与强化 HDR 散射光晕
         const fgSize = 144;
         const fgHalf = fgSize / 2;
         for (let i = 0; i < FOREGROUND_VARIANTS; i++) {
